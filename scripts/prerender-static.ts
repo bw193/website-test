@@ -19,6 +19,7 @@
  * prerendered fallback is naturally cleared once the SPA takes over.
  */
 
+import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'fs/promises';
 import { dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
@@ -697,6 +698,7 @@ function sanitizeHtmlImageAlts(html: string): string {
 // Helmet would APPEND its own copies of every SEO tag we prerender,
 // causing duplicates (two canonicals, 14 hreflangs, etc).
 const RH = 'data-rh="true"';
+const indexNowPages: Record<string, string> = {};
 
 function hreflangBlock(routePath: string, languages: readonly string[] = LANGUAGES, alternatePaths?: Record<string, string>): string {
   // Trailing slash matches Cloudflare Pages directory-style URLs (it serves
@@ -823,6 +825,14 @@ function injectIntoTemplate(
 
   // Put the SEO fallback content directly inside #root (with all img alts capped <= 100 chars).
   const safeBody = sanitizeHtmlImageAlts(opts.bodyContent);
+  // Only public pages have a canonical. Hash the page's search metadata,
+  // rendered content and hydration data, excluding shared Vite bundle names.
+  const canonical = opts.headExtras.match(/<link [^>]*rel="canonical" href="([^"]+)"/)?.[1];
+  if (canonical) {
+    const url = new URL(canonical.replace(/&amp;/g, '&')).href;
+    const content = [opts.headExtras, safeBody, opts.dataScript ?? ''].join('\0');
+    indexNowPages[url] = createHash('sha256').update(content).digest('hex');
+  }
   const rootBlock = `<div id="root">\n      ${safeBody}\n    </div>`;
   let replaced = false;
   html = html.replace(
@@ -3219,6 +3229,7 @@ async function main(): Promise<void> {
   console.log('[prerender-static] Wrote dist/404.html, dist/admin/index.html, and noindex guard on dist/index.html.');
 
   await cleanLegacyAutoRedirects();
+  await writeFile(resolve(DIST, 'indexnow-pages.json'), JSON.stringify(indexNowPages));
 
   console.log(`[prerender-static] Wrote ${routeCount} route files into dist/.`);
 }

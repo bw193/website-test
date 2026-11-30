@@ -1,0 +1,58 @@
+name: IndexNow
+
+on:
+  check_run:
+    types: [completed]
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'Optional changed production URLs or paths, separated by spaces'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  notify:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'check_run' ||
+       (github.event.check_run.app.slug == 'cloudflare-workers-and-pages' &&
+        github.event.check_run.name == 'Workers Builds: website-test' &&
+        github.event.check_run.conclusion == 'success' &&
+        contains(github.event.check_run.details_url, '/website-test/production/builds/')))
+    concurrency:
+      group: indexnow-production
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Restore the last acknowledged production snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/indexnow"
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=bolen-indexnow-production&per_page=100" \
+            --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main" and .workflow_run.head_repository_id == .workflow_run.repository_id)] | max_by(.id) | .workflow_run.id // empty')
+          if [[ -n "$run_id" ]]; then
+            gh run download "$run_id" --name bolen-indexnow-production --dir "$RUNNER_TEMP/indexnow"
+            test -s "$RUNNER_TEMP/indexnow/pages.json"
+          fi
+      - name: Notify Bing about published changes
+        env:
+          INDEXNOW_URLS: ${{ inputs.urls }}
+        run: node scripts/notify-indexnow.mjs "$RUNNER_TEMP/indexnow/pages.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bolen-indexnow-production
+          path: ${{ runner.temp }}/indexnow/pages.json
+          overwrite: true
+          retention-days: 90
+          if-no-files-found: error
