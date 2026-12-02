@@ -37,7 +37,7 @@ const TERMS_BY_LANG: Record<'en' | 'zh' | 'es' | 'fr' | 'de' | 'it', LocalizedTe
     heading: 'Terms and Conditions',
     lastUpdated: 'Last updated: November 18, 2026',
     intro:
-      'These terms govern your use of the BOLEN Mirror website, operated by Jiaxing Chengtai Mirror Co., Ltd. (No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China), and describe our commercial quotation, unified warranty, return, and after-sales support policies. By using this website, you agree to these terms.',
+      'These terms govern your use of the BOLEN Mirror website, operated by Jiaxing Chengtai Mirror Co., Ltd. (No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, China), and describe our commercial quotation, unified warranty, return, and after-sales support policies. By using this website, you agree to these terms.',
     contactHeading: 'Contact',
     contactLead: 'If you have questions about these terms or a warranty claim, contact Jiaxing Chengtai Mirror Co., Ltd. at',
     sections: [
@@ -93,7 +93,7 @@ const TERMS_BY_LANG: Record<'en' | 'zh' | 'es' | 'fr' | 'de' | 'it', LocalizedTe
     heading: '条款与条件',
     lastUpdated: '最后更新：2026 年 11 月 18 日',
     intro:
-      '本条款适用于您对嘉兴诚泰镜业有限公司（地址：中国浙江省嘉兴市王店镇创业路1号2幢1号）运营的 BOLEN 镜业网站的使用，并明确说明我们的商务报价、统一质保期限、退换赔付及售后技术支持政策。使用本网站即表示您同意遵守本条款。',
+      '本条款适用于您对嘉兴诚泰镜业有限公司（地址：中国浙江省嘉兴市南湖区新丰镇新大路768号）运营的 BOLEN 镜业网站的使用，并明确说明我们的商务报价、统一质保期限、退换赔付及售后技术支持政策。使用本网站即表示您同意遵守本条款。',
     contactHeading: '联系方式',
     contactLead: '如果您对本条款或售后质保事宜有任何疑问，请通过以下邮箱联系嘉兴诚泰镜业有限公司：',
     sections: [
@@ -149,7 +149,7 @@ const TERMS_BY_LANG: Record<'en' | 'zh' | 'es' | 'fr' | 'de' | 'it', LocalizedTe
     heading: 'Términos y Condiciones',
     lastUpdated: 'Última actualización: 18 de noviembre de 2026',
     intro:
-      'Estos términos regulan el uso del sitio web de BOLEN Mirror, operado por Jiaxing Chengtai Mirror Co., Ltd. (No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China), y describen nuestras políticas de cotización B2B, garantía unificada, devolución y soporte posventa. Al utilizar este sitio web, usted acepta estos términos.',
+      'Estos términos regulan el uso del sitio web de BOLEN Mirror, operado por Jiaxing Chengtai Mirror Co., Ltd. (No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, China), y describen nuestras políticas de cotización B2B, garantía unificada, devolución y soporte posventa. Al utilizar este sitio web, usted acepta estos términos.',
     contactHeading: 'Contacto',
     contactLead: 'Si tiene preguntas sobre estos términos o una solicitud de garantía, contáctenos en',
     sections: [
@@ -205,7 +205,7 @@ const TERMS_BY_LANG: Record<'en' | 'zh' | 'es' | 'fr' | 'de' | 'it', LocalizedTe
     heading: 'Conditions Générales',
     lastUpdated: 'Dernière mise à jour : 18 novembre 2026',
     intro:
-      'Les présentes conditions régissent votre utilisation du site web BOLEN Mirror, exploité par Jiaxing Chengtai Mirror Co., Ltd. (No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, Chine), et décrivent nos conditions de devis B2B, notre politique de garantie unifiée et notre service après-vente. En utilisant ce site, vous acceptez ces conditions.',
+      'Les présentes conditions régissent votre utilisation du site web BOLEN Mirror, exploité par Jiaxing Chengtai Mirror Co., Ltd. (No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, Chine), et décrivent nos conditions de devis B2B, notre politique de garantie unifiée et notre service après-vente. En utilisant ce site, vous acceptez ces conditions.',
     contactHeading: 'Contact',
     contactLead: 'Pour toute question concernant ces conditions ou une demande de garantie, contactez-nous à l’adresse',
     sections: [
@@ -261,7 +261,7 @@ const TERMS_BY_LANG: Record<'en' | 'zh' | 'es' | 'fr' | 'de' | 'it', LocalizedTe
     heading: 'Allgemeine Geschäftsbedingungen',
     lastUpdated: 'Zuletzt aktualisiert: 18. November 2026',
     intro:
-      'Diese Bedingungen regeln Ihre Nutzung der Website von BOLEN Mirror, betrieben von der Jiaxing Chengtai Mirror Co., Ltd. (No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China), und beschreiben unsere B2B-Angebots-, Garantie-, Rückgabe- sowie Kundendienstrichtlinien. Mit der Nutzung dieser Website erklären Sie sich mit diesen Bedingungen einverstanden.',
+      'Diese Bedingungen regeln Ihre Nutzung der Website von BOLEN Mirror, betrieben von der Jiaxing Chengtai Mirror Co., Ltd. (No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, China), und beschreiben unsere B2B-Angebots-, Garantie-, Rückgabe- sowie Kundendienstrichtlinien. Mit der Nutzung dieser Website erklären Sie sich mit diesen Bedingungen einverstanden.',
     contactHeading: 'Kontakt',
     contactLead: 'Bei Fragen zu diesen Bedingungen oder im Garantiefall erreichen Sie uns unter',
     sections: [
@@ -317,7 +317,7 @@ const TERMS_BY_LANG: Record<'en' | 'zh' | 'es' | 'fr' | 'de' | 'it', LocalizedTe
     heading: 'Termini e Condizioni',
     lastUpdated: 'Ultimo aggiornamento: 18 novembre 2026',
     intro:
-      'I presenti termini disciplinano l’utilizzo del sito web BOLEN Mirror, gestito da Jiaxing Chengtai Mirror Co., Ltd. (No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, Cina), e descrivono le nostre condizioni di preventivo B2B, la politica di garanzia unificata e l’assistenza post-vendita. Utilizzando questo sito web, l’utente accetta i presenti termini.',
+      'I presenti termini disciplinano l’utilizzo del sito web BOLEN Mirror, gestito da Jiaxing Chengtai Mirror Co., Ltd. (No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, Cina), e descrivono le nostre condizioni di preventivo B2B, la politica di garanzia unificata e l’assistenza post-vendita. Utilizzando questo sito web, l’utente accetta i presenti termini.',
     contactHeading: 'Contatti',
     contactLead: 'Per qualsiasi domanda relativa ai presenti termini o per richieste di garanzia, contattaci all’indirizzo',
     sections: [

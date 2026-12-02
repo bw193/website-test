@@ -8,7 +8,7 @@ export const STORY_COMPANY = {
   email: 'sales@bolenmirror.com',
   phone: '+86 18058603602',
   address: {
-    street: 'No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town',
+    street: 'No. 768, Xinda Road, Xinfeng Town, Nanhu District',
     city: 'Jiaxing',
     region: 'Zhejiang',
     country: 'CN',

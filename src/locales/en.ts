@@ -44,7 +44,7 @@ export const en = {
       contact: "Contact",
       quickLinks: "Quick Links",
       rights: "All rights reserved.",
-      address: "No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China",
+      address: "No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, China",
       terms: "Terms and Conditions",
       privacy: "Privacy Policy",
       languagesLabel: "Languages"

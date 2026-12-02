@@ -36,7 +36,7 @@ export const zh = {
       contact: "联系方式",
       quickLinks: "快速链接",
       rights: "版权所有。",
-      address: "中国浙江省嘉兴市王店镇创业路1号2幢1号",
+      address: "中国浙江省嘉兴市南湖区新丰镇新大路768号",
       terms: "条款与条件",
       privacy: "隐私政策",
       languagesLabel: "语言"

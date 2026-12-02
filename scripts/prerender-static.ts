@@ -970,27 +970,27 @@ function toFeaturedVideoPayload(video: VideoPost, lang: Lang): VideoListItem {
 const PHYSICAL_ADDRESS: Record<Lang, { label: string; value: string }> = {
   en: {
     label: 'Factory Address',
-    value: 'No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China',
+    value: 'No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, China',
   },
   zh: {
     label: '工厂地址',
-    value: '中国浙江省嘉兴市秀洲区王店镇创业路1号2幢1号（No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China）',
+    value: '中国浙江省嘉兴市南湖区新丰镇新大路768号（No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, China）',
   },
   es: {
     label: 'Dirección de fábrica',
-    value: 'No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China',
+    value: 'No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, China',
   },
   fr: {
     label: 'Adresse de l’usine',
-    value: 'No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China',
+    value: 'No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, Chine',
   },
   de: {
     label: 'Werksadresse',
-    value: 'No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China',
+    value: 'No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, China',
   },
   it: {
     label: 'Indirizzo dello stabilimento',
-    value: 'No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China',
+    value: 'No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, Cina',
   },
 };
 
@@ -1828,7 +1828,7 @@ function rfqSchema(lang: Lang): any[] {
         },
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town',
+          streetAddress: 'No. 768, Xinda Road, Xinfeng Town, Nanhu District',
           addressLocality: 'Jiaxing',
           addressRegion: 'Zhejiang',
           addressCountry: 'CN',

@@ -43,6 +43,7 @@ test('home JSON-LD links brand entities, localizes copy per language, serves ima
   assert.match(organization.description, /Hersteller und Lieferant von LED-Spiegeln/);
   assert.equal(organization.contactPoint.contactType, 'sales');
   assert.deepEqual(organization.contactPoint.availableLanguage, ['en', 'zh', 'es', 'fr', 'de', 'it']);
+  assert.equal(organization.address.streetAddress, 'No. 768, Xinda Road, Xinfeng Town, Nanhu District');
   assert.equal('sameAs' in organization, false, 'no empty sameAs');
 
   assert.equal(website['@type'], 'WebSite');

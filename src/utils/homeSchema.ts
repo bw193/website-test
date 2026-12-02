@@ -197,7 +197,7 @@ export function buildHomeSchema(
       },
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town',
+        streetAddress: 'No. 768, Xinda Road, Xinfeng Town, Nanhu District',
         addressLocality: 'Jiaxing',
         addressRegion: 'Zhejiang',
         addressCountry: 'CN',

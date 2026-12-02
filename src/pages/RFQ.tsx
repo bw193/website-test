@@ -130,7 +130,7 @@ export default function RFQ() {
       },
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town",
+        "streetAddress": "No. 768, Xinda Road, Xinfeng Town, Nanhu District",
         "addressLocality": "Jiaxing",
         "addressRegion": "Zhejiang",
         "addressCountry": "CN"
@@ -208,7 +208,7 @@ export default function RFQ() {
                     <address className="not-italic text-sm leading-6 text-stone-600">
                       {t(
                         'footer.address',
-                        'No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China'
+                        'No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, China'
                       )}
                     </address>
                   </div>

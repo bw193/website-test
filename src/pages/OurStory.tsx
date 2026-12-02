@@ -536,7 +536,7 @@ export default function OurStory() {
                 <address className="not-italic font-medium text-stone-800">
                   {t(
                     'footer.address',
-                    'No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China'
+                    'No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, China'
                   )}
                 </address>
                 <span>{tx('ourStoryPage.company.snapshotNote', 'Catalog and media counts refresh from the website database.')}</span>
@@ -905,7 +905,7 @@ export default function OurStory() {
                       <span className="text-stone-300">
                         {t(
                           'footer.address',
-                          'No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China'
+                          'No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, China'
                         )}
                       </span>
                     </div>

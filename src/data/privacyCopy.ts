@@ -7,12 +7,12 @@
 export const PRIVACY_PATH = '/privacy-policy';
 export const PRIVACY_CONTACT_EMAIL = 'sales@bolenmirror.com';
 export const PRIVACY_FACTORY_ADDRESS: Record<'en' | 'zh' | 'es' | 'fr' | 'de' | 'it', string> = {
-  en: 'No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China',
-  zh: '中国浙江省嘉兴市王店镇创业路1号2幢1号',
-  es: 'No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China',
-  fr: 'No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, Chine',
-  de: 'No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China',
-  it: 'No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, Cina',
+  en: 'No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, China',
+  zh: '中国浙江省嘉兴市南湖区新丰镇新大路768号',
+  es: 'No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, China',
+  fr: 'No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, Chine',
+  de: 'No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, China',
+  it: 'No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, Cina',
 };
 
 export interface PrivacySection {
@@ -45,10 +45,10 @@ const PRIVACY_BY_LANG: Record<'en' | 'zh' | 'es' | 'fr' | 'de' | 'it', Localized
     heading: 'Privacy Policy',
     lastUpdated: 'Last updated: November 18, 2026',
     intro:
-      'This Privacy Policy explains how Jiaxing Chengtai Mirror Co., Ltd. (operating the BOLEN Mirror brand at bolenmirror.com, located at No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China) collects, uses, retains, and protects information submitted by business visitors, importers, distributors, hospitality buyers, and project partners.',
+      'This Privacy Policy explains how Jiaxing Chengtai Mirror Co., Ltd. (operating the BOLEN Mirror brand at bolenmirror.com, located at No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, China) collects, uses, retains, and protects information submitted by business visitors, importers, distributors, hospitality buyers, and project partners.',
     contactHeading: 'Privacy Inquiries & Data Controller Contact',
     contactLead:
-      'To exercise access, correction, export, or deletion rights for RFQ records or AI Receptionist sessions, contact Jiaxing Chengtai Mirror Co., Ltd. (No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China) at',
+      'To exercise access, correction, export, or deletion rights for RFQ records or AI Receptionist sessions, contact Jiaxing Chengtai Mirror Co., Ltd. (No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, China) at',
     sections: [
       {
         title: '1. B2B RFQ and Commercial Inquiry Data',
@@ -86,10 +86,10 @@ const PRIVACY_BY_LANG: Record<'en' | 'zh' | 'es' | 'fr' | 'de' | 'it', Localized
     heading: '隐私政策',
     lastUpdated: '最后更新：2026 年 11 月 18 日',
     intro:
-      '本隐私政策说明嘉兴诚泰镜业有限公司（运营 BOLEN 镜业品牌及网站 bolenmirror.com，工厂地址：中国浙江省嘉兴市王店镇创业路1号2幢1号）如何收集、使用、保存和保护全球采购商、进口商、经销商、酒店及工程项目客户提交的商务信息。',
+      '本隐私政策说明嘉兴诚泰镜业有限公司（运营 BOLEN 镜业品牌及网站 bolenmirror.com，工厂地址：中国浙江省嘉兴市南湖区新丰镇新大路768号）如何收集、使用、保存和保护全球采购商、进口商、经销商、酒店及工程项目客户提交的商务信息。',
     contactHeading: '隐私咨询与数据控制者联系方式',
     contactLead:
-      '如需查询、更正、导出或删除您的询盘记录及 AI 助手会话数据，请联系嘉兴诚泰镜业有限公司（地址：中国浙江省嘉兴市王店镇创业路1号2幢1号），电子邮箱：',
+      '如需查询、更正、导出或删除您的询盘记录及 AI 助手会话数据，请联系嘉兴诚泰镜业有限公司（地址：中国浙江省嘉兴市南湖区新丰镇新大路768号），电子邮箱：',
     sections: [
       {
         title: '一、B2B 询盘（RFQ）与商务沟通信息',
@@ -127,10 +127,10 @@ const PRIVACY_BY_LANG: Record<'en' | 'zh' | 'es' | 'fr' | 'de' | 'it', Localized
     heading: 'Política de Privacidad',
     lastUpdated: 'Última actualización: 18 de noviembre de 2026',
     intro:
-      'Esta Política de Privacidad explica cómo Jiaxing Chengtai Mirror Co., Ltd. (operador de la marca BOLEN Mirror en bolenmirror.com, con planta en No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China) recopila, utiliza, conserva y protege los datos facilitados por compradores profesionales, importadores, distribuidores y responsables de proyectos hoteleros.',
+      'Esta Política de Privacidad explica cómo Jiaxing Chengtai Mirror Co., Ltd. (operador de la marca BOLEN Mirror en bolenmirror.com, con planta en No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, China) recopila, utiliza, conserva y protege los datos facilitados por compradores profesionales, importadores, distribuidores y responsables de proyectos hoteleros.',
     contactHeading: 'Contacto de Privacidad y Responsable del Tratamiento',
     contactLead:
-      'Para solicitar acceso, rectificación, exportación o eliminación de sus consultas RFQ o sesiones del asistente IA, escriba a Jiaxing Chengtai Mirror Co., Ltd. (No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China) en',
+      'Para solicitar acceso, rectificación, exportación o eliminación de sus consultas RFQ o sesiones del asistente IA, escriba a Jiaxing Chengtai Mirror Co., Ltd. (No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, China) en',
     sections: [
       {
         title: '1. Datos de solicitudes de cotización (RFQ) y consultas comerciales B2B',
@@ -168,10 +168,10 @@ const PRIVACY_BY_LANG: Record<'en' | 'zh' | 'es' | 'fr' | 'de' | 'it', Localized
     heading: 'Politique de Confidentialité',
     lastUpdated: 'Dernière mise à jour : 18 novembre 2026',
     intro:
-      'La présente Politique de Confidentialité décrit la manière dont Jiaxing Chengtai Mirror Co., Ltd. (exploitant la marque BOLEN Mirror sur bolenmirror.com, située au No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, Chine) collecte, utilise, conserve et protège les informations transmises par les acheteurs professionnels, importateurs, distributeurs et prescripteurs hôteliers.',
+      'La présente Politique de Confidentialité décrit la manière dont Jiaxing Chengtai Mirror Co., Ltd. (exploitant la marque BOLEN Mirror sur bolenmirror.com, située au No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, Chine) collecte, utilise, conserve et protège les informations transmises par les acheteurs professionnels, importateurs, distributeurs et prescripteurs hôteliers.',
     contactHeading: 'Contact Confidentialité et Responsable du Traitement',
     contactLead:
-      'Pour exercer vos droits d’accès, de rectification, de portabilité ou de suppression concernant vos demandes RFQ ou sessions IA, contactez Jiaxing Chengtai Mirror Co., Ltd. (No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, Chine) à l’adresse',
+      'Pour exercer vos droits d’accès, de rectification, de portabilité ou de suppression concernant vos demandes RFQ ou sessions IA, contactez Jiaxing Chengtai Mirror Co., Ltd. (No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, Chine) à l’adresse',
     sections: [
       {
         title: '1. Données de demandes de devis (RFQ) et d’échanges B2B',
@@ -209,10 +209,10 @@ const PRIVACY_BY_LANG: Record<'en' | 'zh' | 'es' | 'fr' | 'de' | 'it', Localized
     heading: 'Datenschutzerklärung',
     lastUpdated: 'Zuletzt aktualisiert: 18. November 2026',
     intro:
-      'Diese Datenschutzerklärung erläutert, wie die Jiaxing Chengtai Mirror Co., Ltd. (Betreiberin der Marke BOLEN Mirror unter bolenmirror.com mit Werkssitz in No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China) geschäftliche Kontakt- und Projektdaten von Importeuren, Großhändlern, Marken und Hotelprojekteinkäufern erhebt, verarbeitet, speichert und schützt.',
+      'Diese Datenschutzerklärung erläutert, wie die Jiaxing Chengtai Mirror Co., Ltd. (Betreiberin der Marke BOLEN Mirror unter bolenmirror.com mit Werkssitz in No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, China) geschäftliche Kontakt- und Projektdaten von Importeuren, Großhändlern, Marken und Hotelprojekteinkäufern erhebt, verarbeitet, speichert und schützt.',
     contactHeading: 'Datenschutzkontakt & Verantwortliche Stelle',
     contactLead:
-      'Zur Ausübung Ihrer Auskunfts-, Berichtigungs-, Datenübertragbarkeits- oder Löschrechte für RFQ-Anfragen und KI-Chat-Sitzungen wenden Sie sich an die Jiaxing Chengtai Mirror Co., Ltd. (No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China) unter',
+      'Zur Ausübung Ihrer Auskunfts-, Berichtigungs-, Datenübertragbarkeits- oder Löschrechte für RFQ-Anfragen und KI-Chat-Sitzungen wenden Sie sich an die Jiaxing Chengtai Mirror Co., Ltd. (No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, China) unter',
     sections: [
       {
         title: '1. B2B-Angebotsanfragen (RFQ) und geschäftliche Kommunikationsdaten',
@@ -250,10 +250,10 @@ const PRIVACY_BY_LANG: Record<'en' | 'zh' | 'es' | 'fr' | 'de' | 'it', Localized
     heading: 'Informativa sulla Privacy',
     lastUpdated: 'Ultimo aggiornamento: 18 novembre 2026',
     intro:
-      'La presente Informativa sulla Privacy illustra come Jiaxing Chengtai Mirror Co., Ltd. (titolare del marchio BOLEN Mirror su bolenmirror.com, con sede produttiva in No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, Cina) raccoglie, utilizza, conserva e protegge le informazioni inviate da acquirenti B2B, importatori, distributori, marchi e responsabili di progetti alberghieri.',
+      'La presente Informativa sulla Privacy illustra come Jiaxing Chengtai Mirror Co., Ltd. (titolare del marchio BOLEN Mirror su bolenmirror.com, con sede produttiva in No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, Cina) raccoglie, utilizza, conserva e protegge le informazioni inviate da acquirenti B2B, importatori, distributori, marchi e responsabili di progetti alberghieri.',
     contactHeading: 'Contatti Privacy e Titolare del Trattamento',
     contactLead:
-      'Per esercitare i diritti di accesso, rettifica, portabilità o cancellazione relativi a richieste RFQ o sessioni dell’Assistente IA, contatta Jiaxing Chengtai Mirror Co., Ltd. (No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, Cina) all’indirizzo',
+      'Per esercitare i diritti di accesso, rettifica, portabilità o cancellazione relativi a richieste RFQ o sessioni dell’Assistente IA, contatta Jiaxing Chengtai Mirror Co., Ltd. (No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, Cina) all’indirizzo',
     sections: [
       {
         title: '1. Dati delle richieste di preventivo (RFQ) e contatti commerciali B2B',

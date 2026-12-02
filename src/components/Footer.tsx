@@ -80,7 +80,7 @@ export default function Footer() {
                 <span>
                   {t(
                     'footer.address',
-                    'No. 1, Building 2, No. 1, Chuangye Road, Wangdian Town, Jiaxing, Zhejiang, China'
+                    'No. 768, Xinda Road, Xinfeng Town, Nanhu District, Jiaxing, Zhejiang, China'
                   )}
                 </span>
               </li>
