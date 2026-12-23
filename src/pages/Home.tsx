@@ -451,6 +451,13 @@ export default function Home() {
   const [whyUsRef, whyUsSeen] = useSeenOnce<HTMLElement>();
   const [aboutRef, aboutSeen] = useSeenOnce<HTMLElement>();
   const [certsRef, certsSeen] = useSeenOnce<HTMLElement>();
+
+  // A direct link can arrive before the home route and product grid have mounted.
+  useEffect(() => {
+    if (isLoading || window.location.hash !== '#home-certificates-title') return;
+    certsRef.current?.scrollIntoView({ block: 'start' });
+  }, [certsRef, isLoading]);
+
   // A warm light follows the pointer across the sourcing routes.
   const routesListRef = useRef<HTMLUListElement>(null);
   usePointerVars(routesListRef);
@@ -1136,31 +1143,40 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Global Certifications — the certificates themselves, shown as paper
-          sheets, markets first. Static: a marquee hid half of them at a time.
-          When the row is reached the sheets are dealt in, and a sheen crosses
-          each as it lands. */}
+      {/* Product certificates and supplier records have separate viewers. */}
       <section
         ref={certsRef}
         data-seen={certsSeen || undefined}
         aria-labelledby="home-certificates-title"
-        className="border-t border-stone-200/80 bg-[#FAF9F6] pb-6 pt-14 sm:pt-16"
+        className="scroll-mt-16 border-t border-stone-200/80 bg-[#FAF9F6] pb-6 pt-12 sm:pt-16"
       >
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-center lg:gap-14 lg:px-8">
-          <div className="max-w-2xl">
-            <SectionKicker>{t('home.certificates.subtitle')}</SectionKicker>
-            <h2 id="home-certificates-title" className="font-serif text-3xl leading-tight text-stone-900 sm:text-4xl">
-              {t('home.certificates.title')}
-            </h2>
-            <p className="mt-3 text-[15px] leading-7 text-stone-600">
-              {t('home.certificates.desc')}
-            </p>
-            <p className="mt-3 text-[13px] leading-5 text-stone-500">
-              {t('home.certificates.scopeNote')}
-            </p>
-          </div>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <header className="mb-7 grid gap-4 sm:mb-9 lg:grid-cols-2 lg:items-end lg:gap-12">
+            <div>
+              <SectionKicker>{t('home.certificates.subtitle')}</SectionKicker>
+              <h2 id="home-certificates-title" className="scroll-mt-36 font-serif text-4xl leading-[1.1] text-balance text-stone-900 sm:text-5xl">
+                {t('home.certificates.title')}
+              </h2>
+            </div>
+            <div className="max-w-2xl text-pretty lg:pb-0.5">
+              <p className="text-[15px] leading-6 text-stone-700 sm:text-base">{t('home.certificates.desc')}</p>
+              <p className="mt-1.5 text-[13px] leading-5 text-stone-600">{t('home.certificates.scopeNote')}</p>
+            </div>
+          </header>
 
           <CertificateShelf />
+
+          <div className="mt-8 grid items-center gap-5 sm:mt-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-12">
+            <div>
+              <h3 className="font-serif text-2xl leading-tight text-stone-900 sm:text-3xl">
+                {t('home.certificates.auditsTitle')}
+              </h3>
+              <p className="mt-2.5 max-w-2xl text-pretty text-sm leading-6 text-stone-600">
+                {t('home.certificates.auditsNote')}
+              </p>
+            </div>
+            <CertificateShelf group="audits" />
+          </div>
         </div>
       </section>
 

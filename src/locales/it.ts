@@ -304,19 +304,29 @@ export const it = {
       certificates: {
         subtitle: "Le Nostre Qualifiche",
         title: "Certificazioni Globali",
-        desc: "Test di sicurezza, conformità e grado di protezione verificati per modello per i mercati di Europa, Nord America, Regno Unito e Australia.",
-        scopeNote: "I marchi e i report di prova disponibili sono confermati per modello e mercato in fase di preventivo.",
-        // Certificate viewer (CertificateShelf.tsx).
-        viewerPrev: "Certificato precedente",
-        viewerNext: "Certificato successivo",
+        desc: "Seleziona un documento per vedere i dettagli delle prove sui nostri specchi LED.",
+        scopeNote: "Nel preventivo confermiamo i rapporti disponibili per il tuo modello e il mercato di destinazione.",
+        auditsTitle: "Audit dei fornitori",
+        auditsNote: "Consulta il nostro rapporto di audit BSCI e il certificato ISO9001. Per informazioni sulla certificazione CCC, indica il codice del modello di specchio.",
+        // Certificate viewer.
+        viewerPrev: "Documento precedente",
+        viewerNext: "Documento successivo",
         viewerClose: "Chiudi",
+        zoomIn: "Ingrandisci",
+        zoomOut: "Riduci",
+        zoomFit: "Adatta allo schermo",
+        viewDocument: "Vedi documento",
+        unavailable: "Immagine non disponibile",
+        retry: "Riprova",
         items: {
-          saa: "Australia e NZ",
-          ce: "Conformità Europea",
-          ip44: "Umidità e Polvere",
+          ce: "Conformità europea",
+          rohs: "Sostanze soggette a restrizioni",
+          ip44: "Grado di protezione",
           ukca: "Regno Unito",
-          ul: "Nord America",
-          ccc: "Sicurezza Obbligatoria"
+          cb: "Sicurezza elettrica",
+          saa: "Australia e NZ",
+          bsci: "Audit sociale",
+          iso9001: "Gestione della qualità"
         }
       },
       factoryShowcase: {

@@ -304,19 +304,29 @@ export const zh = {
       certificates: {
         subtitle: "我们的资质",
         title: "全球认证",
-        desc: "按具体型号验证符合欧洲、北美、英国及澳大利亚市场的安全、合规与防护等级认证。",
-        scopeNote: "适用认证标识与测试报告将在报价阶段按所选型号与目的市场逐一确认。",
-        // Certificate viewer (CertificateShelf.tsx).
-        viewerPrev: "上一张证书",
-        viewerNext: "下一张证书",
+        desc: "点击任意证书，查看 LED 镜的合规文件与检测详情。",
+        scopeNote: "报价时，我们会根据产品型号和销售市场确认适用的证书与报告。",
+        auditsTitle: "供应商审核",
+        auditsNote: "查看 BSCI 社会责任审核报告和 ISO9001 质量管理体系证书。如需了解 CCC 认证，请在询价时注明产品型号。",
+        // Certificate viewer.
+        viewerPrev: "上一份文件",
+        viewerNext: "下一份文件",
         viewerClose: "关闭",
+        zoomIn: "放大",
+        zoomOut: "缩小",
+        zoomFit: "恢复整页",
+        viewDocument: "查看文件",
+        unavailable: "图片暂时无法显示",
+        retry: "重新加载",
         items: {
-          saa: "澳大利亚与新西兰",
-          ce: "欧盟安全合规",
-          ip44: "防水防尘等级",
+          ce: "欧盟合规认证",
+          rohs: "有害物质限制",
+          ip44: "外壳防护等级",
           ukca: "英国市场准入",
-          ul: "北美安全标准",
-          ccc: "中国强制认证"
+          cb: "电气安全",
+          saa: "澳大利亚与新西兰",
+          bsci: "社会责任审核",
+          iso9001: "质量管理体系"
         }
       },
       factoryShowcase: {

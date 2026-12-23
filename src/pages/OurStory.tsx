@@ -29,6 +29,7 @@ import Reveal from '../components/Reveal';
 import VideoPlayer from '../components/VideoPlayer';
 import { localizeFactoryGalleryList } from '../components/FactoryShowcase';
 import { capImageAlt } from '../components/ProductCard';
+import { PRODUCT_CERTIFICATES } from '../data/certificates';
 import { hasSupabaseConfig } from '../supabaseConfig';
 import { useLocalizedPath } from '../hooks/useLocalizedPath';
 import { imageSrcSet, optimizeImage } from '../utils/optimizeImage';
@@ -96,15 +97,6 @@ const FALLBACK_VIDEO: VideoListItem = {
   title: 'BOLEN Professional Mirror Manufacturer (Jiaxing Chengtai Mirror)',
   excerpt: 'A closer look at BOLEN mirror manufacturing in Jiaxing.',
 };
-
-const CERTIFICATES = [
-  { key: 'saa', url: `${STORAGE}/comp%20image/au.png`, label: 'SAA' },
-  { key: 'ce', url: `${STORAGE}/comp%20image/CE(1)(1).jpg`, label: 'CE' },
-  { key: 'ip44', url: `${STORAGE}/comp%20image/IP44.jpg`, label: 'IP44' },
-  { key: 'ukca', url: `${STORAGE}/comp%20image/UKCA.jpg`, label: 'UKCA' },
-  { key: 'ul', url: `${STORAGE}/comp%20image/UL2.jpg`, label: 'UL' },
-  { key: 'ccc', url: `${STORAGE}/comp%20image/ctce.png`, label: 'CCC' },
-] as const;
 
 type ProcessKey = 'brief' | 'specification' | 'manufacturing' | 'inspection' | 'packaging' | 'logistics';
 
@@ -844,19 +836,18 @@ export default function OurStory() {
                       {tx('ourStoryPage.quality.documentsLabel', 'Documentation examples shown on this website')}
                     </p>
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                      {CERTIFICATES.map((certificate, index) => (
-                        <Reveal key={certificate.label} delay={index * 55} as="figure" className="flex min-h-28 flex-col items-center justify-center rounded-xl border border-stone-200 bg-stone-50 p-4 text-center">
+                      {PRODUCT_CERTIFICATES.map((certificate, index) => (
+                        <Reveal key={certificate.key} delay={index * 55} as="figure" className="flex min-h-28 flex-col items-center justify-center rounded-xl border border-stone-200 bg-stone-50 p-4 text-center">
                           <img
-                            src={optimizeImage(certificate.url, { width: 220, height: 110, resize: 'contain' })}
-                            alt={capImageAlt(`${certificate.label} — ${t(`home.certificates.items.${certificate.key}`, certificate.label)}`, 100)}
+                            src={certificate.thumbnail}
+                            alt={capImageAlt(`${certificate.code} — ${t(`home.certificates.items.${certificate.key}`)}`, 100)}
                             className="h-12 w-full object-contain mix-blend-multiply"
-                            width="220"
-                            height="110"
+                            width={certificate.w}
+                            height={certificate.h}
                             loading="lazy"
                             decoding="async"
-                            referrerPolicy="no-referrer"
                           />
-                          <figcaption className="mt-3 text-xs font-semibold text-stone-700">{certificate.label}</figcaption>
+                          <figcaption className="mt-3 text-xs font-semibold text-stone-700">{certificate.code}</figcaption>
                         </Reveal>
                       ))}
                     </div>

@@ -106,6 +106,7 @@ import {
   buildVideoObjectSchema,
 } from '../src/utils/videoSchema';
 import { buildStorySchema } from '../src/utils/storySchema';
+import { PRODUCT_CERTIFICATES, SUPPLIER_DOCUMENTS, type Certificate } from '../src/data/certificates';
 import { INSIGHTS_PATH, insightDetailPath } from '../src/data/insights';
 import {
   buildTermsSchema,
@@ -1138,6 +1139,15 @@ function factoryGalleryBlock(lang: Lang, gallery: FactoryGalleryItem[]): string 
   `.trim();
 }
 
+// Without JavaScript, links to the full scans take the place of the viewer.
+function certificateList(lang: Lang, documents: Certificate[]): string {
+  const labels = LOCALE_HOME[lang].certificates.items;
+  const items = documents.map(({ key, code, thumbnail, url, w, h }) =>
+    `<li><a href="${escapeAttr(url)}"><img src="${escapeAttr(thumbnail)}" width="${w}" height="${h}" class="aspect-[3/4] w-full object-contain" loading="lazy" decoding="async" alt="${escapeAttr(labels[key])}" />${escapeHtml(code)}</a></li>`
+  );
+  return `<ul class="grid grid-cols-3 gap-4 sm:grid-cols-6">${items.join('')}</ul>`;
+}
+
 // Markup helpers
 function homeContent(
   lang: Lang,
@@ -1188,6 +1198,15 @@ function homeContent(
       ${featuredVideoBlock(lang, featuredVideo)}
       ${solutionLinks}
       ${factoryGalleryBlock(lang, gallery)}
+      <section aria-labelledby="home-certificates-title">
+        <h2 id="home-certificates-title">${escapeHtml(h.certificates.title)}</h2>
+        <p>${escapeHtml(h.certificates.desc)}</p>
+        <p>${escapeHtml(h.certificates.scopeNote)}</p>
+        ${certificateList(lang, PRODUCT_CERTIFICATES)}
+        <h3>${escapeHtml(h.certificates.auditsTitle)}</h3>
+        <p>${escapeHtml(h.certificates.auditsNote)}</p>
+        ${certificateList(lang, SUPPLIER_DOCUMENTS)}
+      </section>
       <footer>
         <p><strong>${escapeHtml(h.companyName)} (BOLEN)</strong></p>
         <address>${escapeHtml(addr.label)}: ${escapeHtml(addr.value)} &middot; <a href="mailto:sales@bolenmirror.com">sales@bolenmirror.com</a> &middot; <a href="tel:+8618058603602">+86 18058603602</a></address>
@@ -1478,6 +1497,7 @@ function storyContent(lang: Lang): string {
       <section>
         <h2>${escapeHtml(story.quality.titleLine1)} ${escapeHtml(story.quality.titleLine2)}</h2>
         <p>${escapeHtml(story.quality.scopeNote)}</p>
+        ${certificateList(lang, PRODUCT_CERTIFICATES)}
       </section>
       <section>
         <h2>${escapeHtml(story.partnership.titleLine1)} ${escapeHtml(story.partnership.titleLine2)}</h2>

@@ -314,19 +314,29 @@ export const en = {
       certificates: {
         subtitle: "Our Qualifications",
         title: "Global Certifications",
-        desc: "Model-specific safety, conformity, and ingress ratings verified for European, North American, UK, and Australian markets.",
-        scopeNote: "Available marks and test reports are confirmed per model and destination market during quotation.",
-        // Certificate viewer (CertificateShelf.tsx).
-        viewerPrev: "Previous certificate",
-        viewerNext: "Next certificate",
+        desc: "Select any document to see the test details for our LED mirrors.",
+        scopeNote: "We confirm the reports available for your model and market when we quote.",
+        auditsTitle: "Supplier Audits",
+        auditsNote: "View our BSCI audit report and ISO9001 certificate. For CCC inquiries, include your model number.",
+        // Certificate viewer.
+        viewerPrev: "Previous document",
+        viewerNext: "Next document",
         viewerClose: "Close",
+        zoomIn: "Zoom in",
+        zoomOut: "Zoom out",
+        zoomFit: "Fit to screen",
+        viewDocument: "View document",
+        unavailable: "Image unavailable",
+        retry: "Try again",
         items: {
-          saa: "Australia & NZ",
           ce: "European Conformity",
-          ip44: "Moisture & Dust",
+          rohs: "Restricted Substances",
+          ip44: "Ingress Protection",
           ukca: "United Kingdom",
-          ul: "North America",
-          ccc: "Compulsory Safety"
+          cb: "Electrical Safety",
+          saa: "Australia & NZ",
+          bsci: "Social Audit",
+          iso9001: "Quality Management"
         }
       },
       factoryShowcase: {

@@ -304,19 +304,29 @@ export const fr = {
       certificates: {
         subtitle: "Nos Qualifications",
         title: "Certifications Mondiales",
-        desc: "Essais de sécurité, de conformité et d'étanchéité vérifiés par modèle pour les marchés d'Europe, d'Amérique du Nord, du Royaume-Uni et d'Australie.",
-        scopeNote: "Les marquages et rapports d'essais disponibles sont confirmés par modèle et marché lors du devis.",
-        // Certificate viewer (CertificateShelf.tsx).
-        viewerPrev: "Certificat précédent",
-        viewerNext: "Certificat suivant",
+        desc: "Sélectionnez un document pour consulter les essais réalisés sur nos miroirs LED.",
+        scopeNote: "Lors du devis, nous confirmons les rapports disponibles pour votre modèle et votre marché.",
+        auditsTitle: "Audits fournisseurs",
+        auditsNote: "Consultez notre rapport d’audit BSCI et notre certificat ISO9001. Pour toute question sur la certification CCC, précisez la référence du miroir.",
+        // Certificate viewer.
+        viewerPrev: "Document précédent",
+        viewerNext: "Document suivant",
         viewerClose: "Fermer",
+        zoomIn: "Agrandir",
+        zoomOut: "Réduire",
+        zoomFit: "Ajuster à l’écran",
+        viewDocument: "Voir le document",
+        unavailable: "Image indisponible",
+        retry: "Réessayer",
         items: {
-          saa: "Australie & NZ",
-          ce: "Conformité Européenne",
-          ip44: "Humidité & Poussière",
+          ce: "Conformité européenne",
+          rohs: "Substances réglementées",
+          ip44: "Indice de protection",
           ukca: "Royaume-Uni",
-          ul: "Amérique du Nord",
-          ccc: "Sécurité Obligatoire"
+          cb: "Sécurité électrique",
+          saa: "Australie et NZ",
+          bsci: "Audit social",
+          iso9001: "Gestion de la qualité"
         }
       },
       factoryShowcase: {

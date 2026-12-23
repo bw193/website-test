@@ -304,19 +304,29 @@ export const de = {
       certificates: {
         subtitle: "Unsere Qualifikationen",
         title: "Globale Zertifizierungen",
-        desc: "Modellspezifische Sicherheits-, Konformitäts- und Schutzartprüfungen für europäische, nordamerikanische, britische und australische Märkte.",
-        scopeNote: "Verfügbare Prüfzeichen und Nachweise werden im Angebot je Modell und Zielmarkt bestätigt.",
-        // Certificate viewer (CertificateShelf.tsx).
-        viewerPrev: "Vorheriges Zertifikat",
-        viewerNext: "Nächstes Zertifikat",
+        desc: "Wählen Sie ein Dokument, um die Prüfergebnisse unserer LED-Spiegel anzusehen.",
+        scopeNote: "Im Angebot bestätigen wir, welche Prüfberichte für Ihr Modell und Ihren Markt vorliegen.",
+        auditsTitle: "Lieferantenaudits",
+        auditsNote: "Hier finden Sie unseren BSCI-Auditbericht und unser ISO9001-Zertifikat. Bitte geben Sie bei Fragen zur CCC-Zertifizierung die Modellnummer an.",
+        // Certificate viewer.
+        viewerPrev: "Vorheriges Dokument",
+        viewerNext: "Nächstes Dokument",
         viewerClose: "Schließen",
+        zoomIn: "Vergrößern",
+        zoomOut: "Verkleinern",
+        zoomFit: "An Bildschirm anpassen",
+        viewDocument: "Dokument ansehen",
+        unavailable: "Bild nicht verfügbar",
+        retry: "Erneut versuchen",
         items: {
-          saa: "Australien & NZ",
           ce: "EU-Konformität",
-          ip44: "Feuchte- & Staubschutz",
+          rohs: "Grenzwerte für Schadstoffe",
+          ip44: "Schutzart",
           ukca: "Vereinigtes Königreich",
-          ul: "Nordamerika",
-          ccc: "Pflichtzertifizierung"
+          cb: "Elektrische Sicherheit",
+          saa: "Australien & NZ",
+          bsci: "Sozialaudit",
+          iso9001: "Qualitätsmanagement"
         }
       },
       factoryShowcase: {
