@@ -6,6 +6,7 @@
 
 import { productMatchesDetailPath } from './productRoutes';
 import { primeProductTranslations, type ProductFields } from './productI18n';
+import { DEFAULT_HERO_BGS } from './heroBanners';
 import type { BlogListItem, LocalizedBlogPost } from '../types/blog';
 import type { LocalizedVideoPost, VideoListItem } from '../types/video';
 
@@ -144,12 +145,15 @@ export function readInitialHomeData<T>(): {
 } | null {
   const data = getPrerenderData();
   if (data?.route !== 'home' || !Array.isArray(data.products)) return null;
-  const heroSlides = Array.isArray(data.heroSlides)
-    ? data.heroSlides.filter((slide) => typeof slide?.src === 'string' && typeof slide?.srcset === 'string')
+  // Dropping a single invalid entry would attach every following image to
+  // the wrong source URL. Ignore the cached set if it lost its alignment.
+  const heroSlides = Array.isArray(data.heroSlides) &&
+    data.heroSlides.every(slide => typeof slide?.src === 'string' && typeof slide?.srcset === 'string')
+    ? data.heroSlides
     : undefined;
   return {
     products: data.products as T[],
-    heroBgs: Array.isArray(data.heroBgs) ? data.heroBgs : [],
+    heroBgs: Array.isArray(data.heroBgs) ? data.heroBgs : DEFAULT_HERO_BGS,
     heroW: typeof data.heroW === 'number' ? data.heroW : undefined,
     heroH: typeof data.heroH === 'number' ? data.heroH : undefined,
     heroLcp: data.heroLcp && typeof data.heroLcp.src === 'string' ? data.heroLcp : undefined,

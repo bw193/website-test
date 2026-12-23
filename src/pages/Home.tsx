@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState, lazy, Suspense } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Globe, ShieldCheck, Factory, Lightbulb, Users, ChevronRight, ChevronLeft, Palette, Loader2, Send, CheckCircle2 } from 'lucide-react';
 import { useTranslation, Trans } from 'react-i18next';
@@ -18,7 +18,7 @@ import { usePointerVars } from '../hooks/usePointerVars';
 import { readInitialHomeData, type FactoryGalleryItem } from '../utils/prerenderData';
 import { parseFeaturedVideoSlug, toVideoListItem, VIDEO_LIST_COLUMNS } from '../utils/video';
 import { buildHomeSchema } from '../utils/homeSchema';
-import { runWhenIdle } from '../utils/idle';
+import { DEFAULT_HERO_BGS, readHeroUrls } from '../utils/heroBanners';
 import type { VideoListItem, VideoPost } from '../types/video';
 import { getLocalizedSeoLandingPages, getSeoSolutionsUi } from '../data/seoLandingI18n';
 import { HOME_SOLUTION_SLUGS } from '../data/seoLandingPages';
@@ -33,10 +33,6 @@ const GlobalMap = lazy(() => import('../components/GlobalMap'));
 // editor-managed factory gallery is empty or its photo fails to load.
 const FACTORY_FALLBACK_PHOTO =
   'https://mxmmffwntosvwaviippd.supabase.co/storage/v1/object/public/comp%20image/factory1.jpg';
-
-const DEFAULT_HERO_BGS = [
-  "https://mxmmffwntosvwaviippd.supabase.co/storage/v1/object/public/product-images/site-assets/1773994889396-9i4t1ap.jpg",
-];
 
 // Responsive hero candidates — kept in lockstep with HERO_WIDTHS in
 // scripts/prerender-static.ts so the URLs match the prerendered <img>/preload
@@ -213,25 +209,25 @@ export default function Home() {
   const solutionPages = getLocalizedSeoLandingPages(lang);
   const solutionsUi = getSeoSolutionsUi(lang);
   const initialData = readInitialHomeData<any>();
-  const [heroBgs, setHeroBgs] = useState<string[]>(
-    initialData?.heroBgs && initialData.heroBgs.length > 0 ? initialData.heroBgs : DEFAULT_HERO_BGS
-  );
-  const [currentBgIndex, setCurrentBgIndex] = useState(0);
-  // Only crossfade once the carousel actually advances — the first (LCP) slide
-  // must paint with no entrance animation so it isn't delayed.
-  const [animateSlides, setAnimateSlides] = useState(false);
+  const [{ heroBgs, currentBgIndex, animateSlides, heroReady }, setHero] = useState({
+    heroBgs: initialData?.heroBgs ?? DEFAULT_HERO_BGS,
+    currentBgIndex: 0,
+    animateSlides: false,
+    heroReady: false,
+  });
   const heroW = initialData?.heroW ?? DEFAULT_HERO_W;
   const heroH = initialData?.heroH ?? DEFAULT_HERO_H;
-  // Self-hosted (Cloudflare-CDN) responsive sets baked at build time: one per
-  // slide in `heroSlides`, with `heroLcp` as the first (preloaded) slide for
-  // older islands. Anything missing falls back to the Supabase transform
-  // endpoint, whose cold ~1-2s TTFB is exactly what the self-hosting avoids.
-  const heroLcp = initialData?.heroLcp;
-  const heroSlides = initialData?.heroSlides;
+  // The build-time order may be stale after an editor reorders or hides a
+  // banner. Only reuse hosted image variants for the same original URL.
+  const hostedSlide = (idx: number) => {
+    const originalIndex = initialData?.heroBgs.indexOf(heroBgs[idx]) ?? -1;
+    if (originalIndex < 0) return undefined;
+    return initialData?.heroSlides?.[originalIndex] ?? (originalIndex === 0 ? initialData?.heroLcp : undefined);
+  };
   const heroImgSrc = (idx: number) =>
-    heroSlides?.[idx]?.src ?? (idx === 0 && heroLcp ? heroLcp.src : optimizeImage(heroBgs[idx], { width: 1280 }));
+    hostedSlide(idx)?.src ?? optimizeImage(heroBgs[idx], { width: 1280 });
   const heroImgSrcSet = (idx: number) =>
-    heroSlides?.[idx]?.srcset ?? (idx === 0 && heroLcp ? heroLcp.srcset : heroSrcSet(heroBgs[idx]));
+    hostedSlide(idx)?.srcset ?? heroSrcSet(heroBgs[idx]);
   // Largest Contentful Paint is only final once the visitor interacts (Chrome
   // stops reporting candidates at the first tap, scroll, or key press). Until
   // then, every hero image the carousel paints is a fresh LCP candidate.
@@ -269,35 +265,6 @@ export default function Home() {
     const fetchSettings = async () => {
       try {
         const { supabase } = await import('../supabase');
-        // Fetch hero background settings
-        const { data, error } = await supabase
-          .from('site_settings')
-          .select('value')
-          .eq('key', 'hero_bg')
-          .single();
-
-        if (data && data.value) {
-          try {
-            const parsed = JSON.parse(data.value);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              const filtered = parsed.filter(url => !url.includes('building.jpg'));
-              if (filtered.length > 0) {
-                if (!cancelled) setHeroBgs(filtered);
-              }
-            } else if (typeof data.value === 'string' && data.value.length > 0 && !data.value.startsWith('[')) {
-              if (!data.value.includes('building.jpg')) {
-                if (!cancelled) setHeroBgs([data.value]);
-              }
-            }
-          } catch (e) {
-            if (typeof data.value === 'string' && data.value.length > 0) {
-              if (!data.value.includes('building.jpg')) {
-                if (!cancelled) setHeroBgs([data.value]);
-              }
-            }
-          }
-        }
-
         // Fetch categories
         const { data: settingsData, error: settingsError } = await supabase
           .from('site_settings')
@@ -339,15 +306,24 @@ export default function Home() {
     };
   }, []);
 
-  // The factory gallery and the featured video are editor-managed and expected
-  // to update without a rebuild, so they always refetch — even when the
-  // prerender data island has seeded the other home state. Both live below the
-  // fold, so on prerendered builds the refresh is deferred to idle time and
-  // never competes with the hero for bandwidth.
+  // Refresh the banner list and other editor settings together on open and
+  // on tab focus, even when the page was seeded with prerendered content.
   useEffect(() => {
     let cancelled = false;
     let refreshInFlight = false;
-    let cancelIdle: (() => void) | undefined;
+
+    // Don't flash a previously hidden banner while checking the live list.
+    // A failed request can still use the last known list or build snapshot.
+    const showBanners = (value?: string | null) => {
+      if (cancelled) return;
+      const urls = value == null ? null : readHeroUrls(value);
+      setHero(prev => {
+        if (!urls || (urls.length === prev.heroBgs.length && urls.every((url, i) => url === prev.heroBgs[i]))) {
+          return prev.heroReady ? prev : { ...prev, heroReady: true };
+        }
+        return { heroBgs: urls, currentBgIndex: 0, animateSlides: false, heroReady: true };
+      });
+    };
 
     const refreshEditorContent = async () => {
       if (refreshInFlight) return;
@@ -357,7 +333,9 @@ export default function Home() {
         const { data, error } = await supabase
           .from('site_settings')
           .select('key, value')
-          .in('key', ['factory_gallery', 'home_featured_video']);
+          .in('key', ['hero_bg', 'factory_gallery', 'home_featured_video'])
+          .abortSignal(AbortSignal.timeout?.(5000));
+        showBanners(data?.find(row => row.key === 'hero_bg')?.value);
         if (cancelled || error || !data) return;
 
         const galleryValue = data.find((row) => row.key === 'factory_gallery')?.value;
@@ -396,6 +374,7 @@ export default function Home() {
         if (cancelled || videoError) return;
         setFeaturedVideo(videoRow ? toVideoListItem(videoRow as VideoPost, lang) : null);
       } catch (e) {
+        showBanners();
         console.error('Could not fetch editor-managed home content:', e);
       } finally {
         refreshInFlight = false;
@@ -406,21 +385,12 @@ export default function Home() {
       if (document.visibilityState === 'visible') void refreshEditorContent();
     };
 
-    if (initialData) {
-      cancelIdle = runWhenIdle(refreshEditorContent, 2500);
-    } else {
-      void refreshEditorContent();
-    }
-
-    // Editors commonly keep the homepage open in another tab. Refresh the
-    // managed content when that tab becomes active so a newly uploaded factory
-    // photo appears without a rebuild or a hard reload.
+    void refreshEditorContent();
     window.addEventListener('focus', refreshEditorContent);
     document.addEventListener('visibilitychange', refreshWhenVisible);
 
     return () => {
       cancelled = true;
-      cancelIdle?.();
       window.removeEventListener('focus', refreshEditorContent);
       document.removeEventListener('visibilitychange', refreshWhenVisible);
     };
@@ -477,44 +447,39 @@ export default function Home() {
     };
   }, [heroBgs.length, userHasInteracted]);
 
+  const stepBanner = useCallback((direction: 1 | -1) => {
+    setHero(prev => {
+      const count = prev.heroBgs.length;
+      if (count <= 1) return prev;
+      return { ...prev, currentBgIndex: (prev.currentBgIndex + direction + count) % count, animateSlides: true };
+    });
+  }, []);
+
   useEffect(() => {
-    if (heroBgs.length <= 1 || !userHasInteracted) return;
+    if (!heroReady || heroBgs.length <= 1 || !userHasInteracted) return;
     // Auto-advancing the hero is motion the user did not initiate and cannot
     // pause, so honour the OS preference and leave it on the first slide (the
     // prev/next arrows still work).
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
-    const interval = setInterval(() => {
-      setAnimateSlides(true);
-      setCurrentBgIndex((prev) => (prev + 1) % heroBgs.length);
-    }, 5000); // Change image every 5 seconds
+    const interval = setInterval(() => stepBanner(1), 5000);
 
     return () => clearInterval(interval);
-  }, [heroBgs.length, currentBgIndex, userHasInteracted]);
+  }, [heroReady, heroBgs, currentBgIndex, userHasInteracted, stepBanner]);
 
   // Warm the next slide once rotation is armed so the keyed <img> swap below
   // paints from cache instead of showing an empty hero while it downloads.
   // Deliberately not before interaction: a speculative fetch would compete with
   // the LCP slide and the critical JS for bandwidth.
   useEffect(() => {
-    if (heroBgs.length <= 1 || !userHasInteracted) return;
+    if (!heroReady || heroBgs.length <= 1 || !userHasInteracted) return;
     const next = (currentBgIndex + 1) % heroBgs.length;
     const warm = new Image();
     warm.sizes = '100vw';
     warm.srcset = heroImgSrcSet(next);
     warm.src = heroImgSrc(next);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [heroBgs, currentBgIndex, userHasInteracted]);
-
-  const nextBg = () => {
-    setAnimateSlides(true);
-    setCurrentBgIndex((prev) => (prev + 1) % heroBgs.length);
-  };
-
-  const prevBg = () => {
-    setAnimateSlides(true);
-    setCurrentBgIndex((prev) => (prev - 1 + heroBgs.length) % heroBgs.length);
-  };
+  }, [heroReady, heroBgs, currentBgIndex, userHasInteracted]);
 
   const onSubmitHomeInquiry = async (data: HomeInquiryForm) => {
     setHomeInquiryStatus('submitting');
@@ -560,9 +525,12 @@ export default function Home() {
       <div className="relative bg-stone-900 overflow-hidden group">
         {/* Image in natural flow to preserve aspect ratio */}
         <div className="relative w-full">
-          {heroBgs.length > 0 && (
+          {!heroReady && heroBgs.length > 0 && (
+            <div className="bg-stone-100" style={{ aspectRatio: `${heroW} / ${heroH}` }} aria-hidden="true" />
+          )}
+          {heroReady && heroBgs.length > 0 && (
             <img
-              key={currentBgIndex}
+              key={heroBgs[currentBgIndex]}
               className={`w-full h-auto block ${animateSlides ? 'hero-zoom' : ''}`}
               src={heroImgSrc(currentBgIndex)}
               srcSet={heroImgSrcSet(currentBgIndex)}
@@ -579,17 +547,17 @@ export default function Home() {
           )}
         </div>
 
-        {heroBgs.length > 1 && (
+        {heroReady && heroBgs.length > 1 && (
           <>
             <button
-              onClick={prevBg}
+              onClick={() => stepBanner(-1)}
               className="absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/20 text-white/70 hover:bg-black/40 hover:text-white hover:scale-110 active:scale-95 transition-all duration-300 backdrop-blur-sm opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
               aria-label="Previous image"
             >
               <ChevronLeft className="w-8 h-8" />
             </button>
             <button
-              onClick={nextBg}
+              onClick={() => stepBanner(1)}
               className="absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/20 text-white/70 hover:bg-black/40 hover:text-white hover:scale-110 active:scale-95 transition-all duration-300 backdrop-blur-sm opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
               aria-label="Next image"
             >
@@ -601,7 +569,7 @@ export default function Home() {
               {heroBgs.map((_, idx) => (
                 <button
                   key={idx}
-                  onClick={() => { setAnimateSlides(true); setCurrentBgIndex(idx); }}
+                  onClick={() => setHero(prev => ({ ...prev, currentBgIndex: idx, animateSlides: true }))}
                   className="p-2"
                   aria-label={`Go to image ${idx + 1}`}
                 ><span className={`block h-2 rounded-full transition-all duration-500 ${idx === currentBgIndex ? 'bg-amber-400 w-7' : 'w-2 bg-white/50 hover:bg-white/80'}`} /></button>
@@ -621,7 +589,7 @@ export default function Home() {
         {/* flow-root keeps the card's negative top margin from collapsing
             through to the band, so only the card overlaps the hero. */}
         <div className="relative z-10 mx-auto flow-root max-w-6xl px-4 pb-8 sm:px-6 sm:pb-12 lg:px-8">
-          <Reveal variant="blur" delay={320} className="relative -mt-8 sm:-mt-10 lg:-mt-12">
+          <Reveal variant="blur" delay={320} className={heroBgs.length ? 'relative -mt-8 sm:-mt-10 lg:-mt-12' : 'relative mt-8'}>
             <form
               onSubmit={handleHomeInquirySubmit(onSubmitHomeInquiry)}
               className="mx-auto max-w-5xl rounded-2xl border border-stone-200/90 bg-white p-4 shadow-xl shadow-stone-900/10 sm:p-5 lg:px-8 lg:py-5"

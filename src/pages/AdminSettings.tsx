@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { supabase } from '../supabase';
-import { Loader2, Save, Image as ImageIcon, Upload, Plus, Trash2, Settings as SettingsIcon, LayoutTemplate, Tags, Factory, ArrowUp, ArrowDown, AlertTriangle, Check, CircleSlash, Clock, Film, Play, Zap } from 'lucide-react';
+import { Loader2, Save, Image as ImageIcon, Upload, Plus, Trash2, Settings as SettingsIcon, LayoutTemplate, Tags, Factory, ArrowUp, ArrowDown, AlertTriangle, Check, CircleSlash, Clock, Film, Play, Zap, Eye, EyeOff, Lock, Unlock } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { FilterPills, adminPrimaryBtn, adminSecondaryBtn } from '../components/admin/AdminUi';
 import { pickLocalized } from '../utils/blog';
@@ -14,6 +14,7 @@ import {
   planAmbientClip,
 } from '../utils/video';
 import { optimizeImage } from '../utils/optimizeImage';
+import { getBannerSettings, moveBanner, parseHeroBanners, setBannerStatus, type HeroBanner } from '../utils/heroBanners';
 import type { VideoPost } from '../types/video';
 import AdminAiSettings from '../components/admin/AdminAiSettings';
 
@@ -53,12 +54,16 @@ type FeaturedVideoOption = {
 
 type SettingsSection = 'hero' | 'video' | 'factory' | 'categories' | 'ai';
 
+function bannerRow(banner: HeroBanner = { url: '', status: 'visible' }) {
+  return { ...banner, id: crypto.randomUUID() };
+}
+
 export default function AdminSettings({ canManageAi }: { canManageAi: boolean }) {
   const { t } = useTranslation();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState(false);
-  const [heroBgs, setHeroBgs] = useState<string[]>(['']);
+  const [uploadingBanner, setUploadingBanner] = useState<string | null>(null);
+  const [banners, setBanners] = useState(() => [bannerRow()]);
   const [categories, setCategories] = useState<string[]>([
     "New Arrival",
     "Hot Sale",
@@ -82,7 +87,6 @@ export default function AdminSettings({ canManageAi }: { canManageAi: boolean })
   const [error, setError] = useState<string | null>(null);
   const [needsSetup, setNeedsSetup] = useState(false);
   const [section, setSection] = useState<SettingsSection>('hero');
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     fetchSettings();
@@ -133,7 +137,7 @@ export default function AdminSettings({ canManageAi }: { canManageAi: boolean })
       const { data, error } = await supabase
         .from('site_settings')
         .select('key, value')
-        .in('key', ['hero_bg', 'categories', 'blog_categories', 'factory_gallery', 'home_featured_video']);
+        .in('key', ['hero_banners', 'hero_bg', 'categories', 'blog_categories', 'factory_gallery', 'home_featured_video']);
 
       if (error) {
         if (error.code === '42P01' || error.code === 'PGRST205') { // relation does not exist or not in schema cache
@@ -142,21 +146,9 @@ export default function AdminSettings({ canManageAi }: { canManageAi: boolean })
           throw error;
         }
       } else if (data) {
-        const heroBgData = data.find(d => d.key === 'hero_bg');
-        if (heroBgData && heroBgData.value) {
-          try {
-            const parsed = JSON.parse(heroBgData.value);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              setHeroBgs(parsed);
-            } else if (typeof heroBgData.value === 'string' && heroBgData.value.length > 0 && !heroBgData.value.startsWith('[')) {
-              setHeroBgs([heroBgData.value]);
-            }
-          } catch (e) {
-            if (typeof heroBgData.value === 'string' && heroBgData.value.length > 0) {
-              setHeroBgs([heroBgData.value]);
-            }
-          }
-        }
+        const heroValue = data.find(d => d.key === 'hero_banners')?.value ?? data.find(d => d.key === 'hero_bg')?.value;
+        const savedBanners = parseHeroBanners(heroValue);
+        setBanners(savedBanners.length ? savedBanners.map(bannerRow) : [bannerRow()]);
 
         const categoriesData = data.find(d => d.key === 'categories');
         if (categoriesData && categoriesData.value) {
@@ -213,11 +205,13 @@ export default function AdminSettings({ canManageAi }: { canManageAi: boolean })
     }
   };
 
+  const hero = getBannerSettings(banners);
+  const lockedIndex = banners.findIndex(banner => banner.status === 'locked' && banner.url.trim());
+
   const handleSave = async () => {
     setSaving(true);
     setError(null);
     try {
-      const validBgs = heroBgs.filter(bg => bg.trim() !== '');
       const validCategories = categories.filter(cat => cat.trim() !== '');
       const validBlogCategories = blogCategories.filter(cat => cat.trim() !== '');
       
@@ -226,7 +220,8 @@ export default function AdminSettings({ canManageAi }: { canManageAi: boolean })
       const { error } = await supabase
         .from('site_settings')
         .upsert([
-          { key: 'hero_bg', value: JSON.stringify(validBgs) },
+          { key: 'hero_banners', value: JSON.stringify(hero.banners) },
+          { key: 'hero_bg', value: JSON.stringify(hero.urls) },
           { key: 'categories', value: JSON.stringify(validCategories) },
           { key: 'blog_categories', value: JSON.stringify(validBlogCategories) },
           { key: 'factory_gallery', value: JSON.stringify(validGallery) },
@@ -234,6 +229,7 @@ export default function AdminSettings({ canManageAi }: { canManageAi: boolean })
         ]);
 
       if (error) throw error;
+      setBanners(hero.banners.length ? hero.banners.map(bannerRow) : [bannerRow()]);
       setFactoryGallery(validGallery);
       setGalleryNotice({
         type: 'success',
@@ -251,11 +247,12 @@ export default function AdminSettings({ canManageAi }: { canManageAi: boolean })
     }
   };
 
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>, index: number) => {
-    const file = e.target.files?.[0];
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>, id: string) => {
+    const input = e.currentTarget;
+    const file = input.files?.[0];
     if (!file) return;
 
-    setUploading(true);
+    setUploadingBanner(id);
     setError(null);
 
     try {
@@ -276,17 +273,13 @@ export default function AdminSettings({ canManageAi }: { canManageAi: boolean })
         .from('product-images')
         .getPublicUrl(filePath);
 
-      const newBgs = [...heroBgs];
-      newBgs[index] = publicUrl;
-      setHeroBgs(newBgs);
+      changeBannerUrl(id, publicUrl);
     } catch (err: any) {
       console.error("Error uploading image:", err);
       setError(err.message);
     } finally {
-      setUploading(false);
-      if (fileInputRef.current) {
-        fileInputRef.current.value = '';
-      }
+      setUploadingBanner(null);
+      input.value = '';
     }
   };
 
@@ -400,23 +393,8 @@ export default function AdminSettings({ canManageAi }: { canManageAi: boolean })
     });
   };
 
-  const handleAddBg = () => {
-    setHeroBgs([...heroBgs, '']);
-  };
-
-  const handleRemoveBg = (index: number) => {
-    const newBgs = [...heroBgs];
-    newBgs.splice(index, 1);
-    if (newBgs.length === 0) {
-      newBgs.push('');
-    }
-    setHeroBgs(newBgs);
-  };
-
-  const handleBgChange = (index: number, value: string) => {
-    const newBgs = [...heroBgs];
-    newBgs[index] = value;
-    setHeroBgs(newBgs);
+  const changeBannerUrl = (id: string, url: string) => {
+    setBanners(prev => prev.map(banner => banner.id === id ? { ...banner, url } : banner));
   };
 
   const handleAddCategory = () => {
@@ -500,7 +478,7 @@ NOTIFY pgrst, 'reload schema';`}
   }
 
   const saveButton = (
-    <button onClick={handleSave} disabled={saving || galleryUploading !== null} className={adminPrimaryBtn}>
+    <button onClick={handleSave} disabled={saving || uploadingBanner !== null || galleryUploading !== null} className={adminPrimaryBtn}>
       {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
       {saving ? t('admin.dashboard.settings.saving') : t('admin.dashboard.settings.save')}
     </button>
@@ -534,86 +512,140 @@ NOTIFY pgrst, 'reload schema';`}
       {section === 'ai' && canManageAi && <AdminAiSettings />}
 
       {section === 'hero' && (
-      <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
-        <div className="flex items-center justify-between border-b border-stone-100 bg-stone-50/50 px-6 py-5">
+      <fieldset disabled={saving} className="min-w-0 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 bg-stone-50/50 px-4 py-5 sm:px-6">
           <h3 className="flex items-center gap-2 text-base font-semibold text-stone-900">
             <LayoutTemplate className="h-5 w-5 text-stone-400" />
             {t('admin.dashboard.settings.heroBgLabel')}
           </h3>
           <button
             type="button"
-            onClick={handleAddBg}
+            onClick={() => setBanners([...banners, bannerRow()])}
             className="inline-flex items-center rounded-lg bg-stone-100 px-3 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-200"
           >
             <Plus className="mr-1 h-3.5 w-3.5" />
             {t('admin.dashboard.settings.addImage')}
           </button>
         </div>
-        <div className="p-6">
-          <p className="mb-6 text-sm text-stone-500">
-            {t('admin.dashboard.settings.heroBgHelp')}
-          </p>
-          
-          <div className="space-y-4">
-            {heroBgs.map((bg, index) => (
-              <div key={index} className="flex flex-col gap-4 rounded-xl border border-stone-200 bg-stone-50 p-4 sm:flex-row sm:items-center">
-                <div className="relative h-24 w-full shrink-0 overflow-hidden rounded-lg border border-stone-200 bg-stone-200 sm:h-20 sm:w-36">
-                  {bg.trim() ? (
-                    <img src={bg} alt="" className="h-full w-full object-cover" referrerPolicy="no-referrer" />
-                  ) : (
-                    <div className="flex h-full items-center justify-center text-stone-400">
-                      <ImageIcon className="h-6 w-6" />
-                    </div>
-                  )}
-                  <span className="absolute left-2 top-2 rounded bg-stone-950/80 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                    {index + 1}
-                  </span>
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="relative">
-                    <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                      <ImageIcon className="h-4 w-4 text-stone-400" />
-                    </div>
-                    <input
-                      type="text"
-                      value={bg}
-                      onChange={(e) => handleBgChange(index, e.target.value)}
-                      placeholder={t('admin.dashboard.settings.heroBgPlaceholder')}
-                      className="block w-full rounded-xl border-stone-200 bg-white py-2 pl-10 text-sm focus:border-stone-900 focus:ring-1 focus:ring-stone-900"
-                    />
-                  </div>
-                </div>
-                <div className="flex w-full items-center gap-2 sm:w-auto">
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    id={`file-upload-${index}`}
-                    onChange={(e) => handleImageUpload(e, index)}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => document.getElementById(`file-upload-${index}`)?.click()}
-                    disabled={uploading}
-                    className={`${adminSecondaryBtn} flex-1 py-2 sm:flex-none`}
-                  >
-                    {uploading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Upload className="mr-2 h-4 w-4 text-stone-400" />}
-                    {t('admin.dashboard.settings.upload', 'Upload')}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleRemoveBg(index)}
-                    className="rounded-lg p-2 text-stone-400 transition-colors hover:bg-red-50 hover:text-red-600"
-                    title={t('admin.dashboard.settings.removeImage')}
-                  >
-                    <Trash2 className="h-5 w-5" />
-                  </button>
-                </div>
-              </div>
-            ))}
+        <div className="p-4 sm:p-6">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2 text-sm">
+            <p className="text-stone-600">{t('admin.dashboard.settings.heroBgHelp')}</p>
+            <span role="status" className={`font-semibold ${lockedIndex >= 0 ? 'text-amber-800' : 'text-stone-800'}`}>
+              {!hero.banners.length ? t('admin.dashboard.settings.bannerDefault')
+                : lockedIndex >= 0 ? t('admin.dashboard.settings.bannerLockedOnly', { n: lockedIndex + 1 })
+                : !hero.urls.length ? t('admin.dashboard.settings.bannersHidden')
+                : t('admin.dashboard.settings.bannersShowing', { count: hero.urls.length })}
+            </span>
           </div>
+          <ol className="space-y-3">
+            {banners.map(({ id, url, status }, index) => {
+              const hidden = status === 'hidden';
+              const locked = status === 'locked';
+              const rowName = t('admin.dashboard.settings.bannerNumber', { n: index + 1 });
+              const isUploading = uploadingBanner === id;
+              return (
+                <li key={id} aria-label={rowName} className={`flex flex-col gap-3 rounded-xl border p-3 sm:flex-row sm:items-center sm:gap-4 ${locked ? 'border-amber-400 bg-amber-50/60' : 'border-stone-200 bg-stone-50'}`}>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <div className="flex flex-col gap-1">
+                      {([-1, 1] as const).map(direction => {
+                        const Icon = direction === -1 ? ArrowUp : ArrowDown;
+                        const label = t(direction === -1 ? 'admin.dashboard.settings.moveUp' : 'admin.dashboard.settings.moveDown');
+                        return (
+                          <button
+                            key={direction}
+                            type="button"
+                            title={label}
+                            aria-label={label}
+                            disabled={direction === -1 ? index === 0 : index === banners.length - 1}
+                            onClick={() => setBanners(prev => moveBanner(prev, index, direction))}
+                            className="rounded-lg p-2.5 text-stone-600 transition-colors hover:bg-stone-200 disabled:opacity-25 disabled:hover:bg-transparent"
+                          >
+                            <Icon className="h-4 w-4" />
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <div className="relative aspect-[2.56] min-w-0 flex-1 overflow-hidden rounded-lg border border-stone-200 bg-stone-200 sm:w-40 sm:flex-none xl:w-52">
+                      {url.trim() ? (
+                        <img src={url.trim()} alt="" className={`h-full w-full object-contain ${hidden ? 'opacity-50 grayscale' : ''}`} referrerPolicy="no-referrer" />
+                      ) : (
+                        <ImageIcon className="absolute inset-0 m-auto h-6 w-6 text-stone-400" />
+                      )}
+                      <span className="absolute left-1.5 top-1.5 rounded bg-stone-950/85 px-1.5 py-0.5 text-xs font-semibold text-white">
+                        {index + 1}
+                      </span>
+                      {(hidden || locked) && (
+                        <span className={`absolute bottom-1.5 right-1.5 rounded px-2 py-0.5 text-xs font-semibold ${locked ? 'bg-amber-400 text-stone-950' : 'bg-stone-800 text-white'}`}>
+                          {t(locked ? 'admin.dashboard.settings.bannerLocked' : 'admin.dashboard.settings.bannerHidden')}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        aria-label={`${rowName} · ${t('admin.dashboard.settings.imageUrl')}`}
+                        value={url}
+                        disabled={isUploading}
+                        onChange={e => changeBannerUrl(id, e.target.value)}
+                        placeholder={t('admin.dashboard.settings.heroBgPlaceholder')}
+                        className="min-w-0 flex-1 rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm focus:border-stone-900 focus:ring-1 focus:ring-stone-900"
+                      />
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        id={`file-upload-${id}`}
+                        onChange={e => handleImageUpload(e, id)}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => document.getElementById(`file-upload-${id}`)?.click()}
+                        disabled={uploadingBanner !== null}
+                        className={`${adminSecondaryBtn} shrink-0 gap-1.5 py-2`}
+                      >
+                        {isUploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
+                        {t('admin.dashboard.settings.upload')}
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1 text-xs font-medium">
+                      <button
+                        type="button"
+                        disabled={!url.trim() && !hidden}
+                        onClick={() => setBanners(prev => setBannerStatus(prev, index, hidden ? 'visible' : 'hidden'))}
+                        className="inline-flex items-center gap-1.5 rounded-lg px-2 py-2 text-stone-700 hover:bg-stone-200 disabled:opacity-40"
+                      >
+                        {hidden ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                        {t(hidden ? 'admin.dashboard.settings.bannerShow' : 'admin.dashboard.settings.bannerHide')}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={hidden || (!url.trim() && !locked)}
+                        onClick={() => setBanners(prev => setBannerStatus(prev, index, locked ? 'visible' : 'locked'))}
+                        className={`inline-flex items-center gap-1.5 rounded-lg px-2 py-2 disabled:opacity-40 ${locked ? 'bg-amber-100 text-amber-900 hover:bg-amber-200' : 'text-stone-700 hover:bg-stone-200'}`}
+                      >
+                        {locked ? <Unlock className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
+                        {t(locked ? 'admin.dashboard.settings.bannerUnlock' : 'admin.dashboard.settings.bannerLock')}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isUploading}
+                        onClick={() => setBanners(banners.length > 1 ? banners.filter(row => row.id !== id) : [bannerRow()])}
+                        className="ml-auto rounded-lg p-2 text-stone-500 transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-40"
+                        aria-label={t('admin.dashboard.settings.removeImage')}
+                        title={t('admin.dashboard.settings.removeImage')}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
         </div>
-      </div>
+      </fieldset>
       )}
 
       {section === 'video' && (

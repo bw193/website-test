@@ -47,6 +47,7 @@ import {
 import { optimizeImage } from '../src/utils/optimizeImage';
 import { mediaSourceUrl, toMediaPath, toMediaUrl } from '../src/utils/media';
 import { buildHomeSchema } from '../src/utils/homeSchema';
+import { DEFAULT_HERO_BGS, readHeroUrls } from '../src/utils/heroBanners';
 import { polishEnglishProductTitle } from '../src/utils/productCopy';
 import { normalizeProductDetails } from '../src/utils/productDetails';
 import { renderMarkdownToHtml } from '../src/components/Markdown';
@@ -1161,7 +1162,7 @@ function homeContent(
   const addr = PHYSICAL_ADDRESS[lang];
   const legal = getFooterLegalLabels(lang);
   const heroBlock = hero
-    ? `<div class="relative bg-stone-900 overflow-hidden">
+    ? `<div class="relative bg-stone-100 overflow-hidden" data-banner-snapshot>
         <img src="${escapeAttr(hero.src)}" srcset="${escapeAttr(hero.srcset)}" sizes="100vw" width="${hero.width}" height="${hero.height}" alt="${escapeAttr(cleanImageAlt(h.heroImageAlt))}" class="w-full h-auto block" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" />
       </div>
       `
@@ -1897,11 +1898,6 @@ async function fetchAllProducts(): Promise<Product[]> {
   return all;
 }
 
-// Defaults mirror Home.tsx so the home data island always has a populated payload
-// even when site_settings is empty or unreachable.
-const DEFAULT_HERO_BGS = [
-  'https://mxmmffwntosvwaviippd.supabase.co/storage/v1/object/public/product-images/site-assets/1773994889396-9i4t1ap.jpg',
-];
 const DEFAULT_CATEGORIES = [...DEFAULT_PRODUCT_CATEGORIES];
 
 async function fetchSiteSettings(): Promise<{
@@ -1935,21 +1931,7 @@ async function fetchSiteSettings(): Promise<{
       .select('value')
       .eq('key', 'hero_bg')
       .single();
-    if (heroData && heroData.value) {
-      try {
-        const parsed = JSON.parse(heroData.value);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          const filtered = parsed.filter((url: string) => !url.includes('building.jpg'));
-          if (filtered.length > 0) heroBgs = filtered;
-        } else if (typeof heroData.value === 'string' && heroData.value.length > 0 && !heroData.value.startsWith('[')) {
-          if (!heroData.value.includes('building.jpg')) heroBgs = [heroData.value];
-        }
-      } catch {
-        if (typeof heroData.value === 'string' && heroData.value.length > 0 && !heroData.value.includes('building.jpg')) {
-          heroBgs = [heroData.value];
-        }
-      }
-    }
+    heroBgs = readHeroUrls(heroData?.value);
   } catch (err) {
     console.warn('[prerender-static] hero_bg fetch failed; using default.', err);
   }
@@ -2698,6 +2680,9 @@ async function main(): Promise<void> {
           schema: homeSchema(lang, localizedGallery, featuredVideo),
         }),
         heroPreload,
+        // Reserve the preloaded image's space without showing an outdated
+        // promotion before React checks hero_bg. No-script visitors retain it.
+        '<style>@media(scripting:enabled){[data-banner-snapshot] img{visibility:hidden}}</style>',
       ]
         .filter(Boolean)
         .join('\n    ');
