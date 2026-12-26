@@ -16,6 +16,12 @@
 /fr/blog       /fr/insights/           301
 /de/blog       /de/insights/           301
 /it/blog       /it/insights/           301
+/en/blog/      /en/insights/           301
+/zh/blog/      /zh/insights/           301
+/es/blog/      /es/insights/           301
+/fr/blog/      /fr/insights/           301
+/de/blog/      /de/insights/           301
+/it/blog/      /it/insights/           301
 
 # The bare category index has no page of its own (React only redirected it
 # client-side, so crawlers saw the 404 page). worker/reliable-entry.ts issues
