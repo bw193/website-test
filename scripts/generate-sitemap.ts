@@ -10,6 +10,7 @@ import { deriveVideoThumbnailUrl, getVideoPlayback, normalizeVideoSourceType } f
 import { toMediaUrl } from '../src/utils/media';
 import { SEO_LANDING_PAGES } from '../src/data/seoLandingPages';
 import { productDetailPath, productAlternatePaths } from '../src/utils/productRoutes';
+import { noindexLanguages } from '../src/utils/noindex';
 import {
   INSIGHTS_PATH,
   LEGACY_BLOG_PATH,
@@ -392,7 +393,10 @@ async function generateSitemap() {
   // Most routes exist in every locale. Insight articles and videos only emit
   // URLs and reciprocal hreflang entries for languages with real translations.
   const urls = allPages.flatMap((page) => {
-    const availableLanguages = page.availableLanguages || LANGUAGES;
+    const hiddenLanguages = noindexLanguages('en', page.loc);
+    const availableLanguages = (page.availableLanguages || LANGUAGES).filter(
+      (lang) => !hiddenLanguages.includes(lang)
+    );
     return availableLanguages.map((lang) =>
       buildUrlEntry(
         page.loc,

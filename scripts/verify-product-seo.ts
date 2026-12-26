@@ -5,6 +5,7 @@ import { getCatalogCategoryPageCopy, getCatalogCategorySeoTitle } from '../src/u
 import { parseProductPriceBounds, resolveProductSeo, type ProductSeoFields } from '../src/utils/productSeo';
 import { polishEnglishProductTitle } from '../src/utils/productCopy';
 import { productDetailPath, productAlternatePaths } from '../src/utils/productRoutes';
+import { noindexLanguages } from '../src/utils/noindex';
 import { en } from '../src/locales/en';
 import { zh } from '../src/locales/zh';
 import { es } from '../src/locales/es';
@@ -40,7 +41,7 @@ function readOne(html: string, pattern: RegExp, route: string, label: string): s
 
 async function main(): Promise<void> {
   const routeSets: Set<string>[] = [];
-  const counts = { catalogs: 0, categories: 0, products: 0, pricedProducts: 0, unpricedProducts: 0 };
+  const counts = { catalogs: 0, categories: 0, products: 0, pricedProducts: 0, unpricedProducts: 0, noindexed: 0 };
 
   for (const lang of LANGUAGES) {
     const productRoot = path.join(DIST, lang, 'products');
@@ -59,11 +60,22 @@ async function main(): Promise<void> {
       const h1 = readOne(html, /<h1\b[^>]*>([^<]*)<\/h1>/g, route, 'H1');
       const description = readOne(html, /<meta\b[^>]*name="description"[^>]*content="([^"]*)"[^>]*>/g, route, 'Meta Description');
       const visibleDescription = readOne(html, /<p\b[^>]*\bdata-seo-description=""[^>]*>([^<]*)<\/p>/g, route, 'visible SEO description');
-      const canonical = readOne(html, /<link\b[^>]*rel="canonical"[^>]*href="([^"]*)"[^>]*>/g, route, 'canonical');
+      const pageUrl = new URL(route, ORIGIN).href;
+      const hiddenLanguages = noindexLanguages(lang, route.slice(lang.length + 1));
+      const hidden = hiddenLanguages.includes(lang);
       const htmlLang = readOne(html, /<html\b[^>]*lang="([^"]*)"[^>]*>/g, route, 'HTML language');
 
       assert.equal(visibleDescription, description, `${route}: visible description differs from Meta Description`);
-      assert.equal(canonical, new URL(route, ORIGIN).href, `${route}: canonical URL does not match the served route`);
+      if (hidden) {
+        const robots = readOne(html, /<meta\b[^>]*name="robots"[^>]*content="([^"]*)"[^>]*>/g, route, 'robots');
+        assert.equal(robots, 'noindex, follow', `${route}: page without search demand must be noindexed`);
+        assert.doesNotMatch(html, /<link\b[^>]*(?:rel="canonical"|hreflang=)/, `${route}: noindexed page has a canonical or hreflang`);
+        counts.noindexed += 1;
+      } else {
+        const canonical = readOne(html, /<link\b[^>]*rel="canonical"[^>]*href="([^"]*)"[^>]*>/g, route, 'canonical');
+        assert.equal(canonical, pageUrl, `${route}: canonical URL does not match the served route`);
+        assert.doesNotMatch(html, /<meta\b[^>]*name="robots"/, `${route}: indexable page has a robots meta`);
+      }
       assert.equal(htmlLang, lang, `${route}: HTML language does not match the route`);
 
       for (const [attribute, prefix] of [['property', 'og'], ['name', 'twitter']] as const) {
@@ -117,8 +129,13 @@ async function main(): Promise<void> {
           productTranslations?: Record<string, Partial<ProductSeoFields>>;
         };
         routeSet.add(`product:${payload.product.id}`);
-        assert.equal(canonical, `${ORIGIN}/${lang}${productDetailPath(payload.product, lang)}/`);
+        assert.equal(pageUrl, `${ORIGIN}/${lang}${productDetailPath(payload.product, lang)}/`);
         for (const [alternateLang, alternatePath] of Object.entries(productAlternatePaths(payload.product))) {
+          if (hidden) break; // checked above: no hreflang at all
+          if (hiddenLanguages.includes(alternateLang)) {
+            assert.ok(!html.includes(`hreflang="${alternateLang}"`), `${route}: hreflang points at the noindexed ${alternateLang} page`);
+            continue;
+          }
           const href = readOne(html, new RegExp(`<link\\b[^>]*hreflang="${alternateLang}"[^>]*href="([^"]*)"[^>]*>`, 'g'), route, `${alternateLang} alternate`);
           assert.equal(href, `${ORIGIN}/${alternateLang}${alternatePath}/`, `${route}: incorrect translated alternate URL`);
         }
@@ -143,7 +160,7 @@ async function main(): Promise<void> {
           assert.ok((offer.price as number) > 0, `${route}: Product offer.price must be > 0`);
           assert.equal(offer.price, lowPrice, `${route}: Product offer.price must match parsed lowPrice`);
           assert.equal(offer.priceCurrency, 'USD', `${route}: Product offer missing priceCurrency`);
-          assert.equal(offer.url, canonical, `${route}: Product offer uses an old URL`);
+          assert.equal(offer.url, pageUrl, `${route}: Product offer uses an old URL`);
           assert.equal(offer.itemCondition, 'https://schema.org/NewCondition', `${route}: Product offer must declare NewCondition`);
           assert.equal('availability' in offer, false, `${route}: Product offer must not hardcode availability`);
           if (highPrice > lowPrice) {
@@ -198,7 +215,7 @@ async function main(): Promise<void> {
     assert.deepEqual(routeSets[index], routeSets[0], `${LANGUAGES[index]}: translated routes do not contain the same products/categories as English`);
   }
   console.log(
-    `[verify-product-seo] Passed: ${counts.catalogs} catalogs, ${counts.categories} category pages, ${counts.products} product pages (${counts.pricedProducts} priced with Product+Offer.price, ${counts.unpricedProducts} unpriced breadcrumb-only) across ${LANGUAGES.length} languages.`
+    `[verify-product-seo] Passed: ${counts.catalogs} catalogs, ${counts.categories} category pages, ${counts.products} product pages (${counts.pricedProducts} priced with Product+Offer.price, ${counts.unpricedProducts} unpriced breadcrumb-only) across ${LANGUAGES.length} languages; ${counts.noindexed} of them noindexed.`
   );
   console.log('[verify-product-seo] Title, Meta Description, visible H1/description, canonical, social tags and page schema are consistent.');
 }

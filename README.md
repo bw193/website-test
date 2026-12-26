@@ -46,3 +46,7 @@ The first deployment receives a `workers.dev` address. Attach the production dom
 ## Media URLs
 
 Product photos, factory images, logos and video posters live in Supabase Storage, which sends `X-Robots-Tag: none` (noindex) with every file. The site therefore references them as `/media/<bucket>/<path>` on its own domain; `worker/media.ts` serves those paths without the header and caches them at the edge. Build image URLs with `optimizeImage`, `toMediaPath` or `toMediaUrl` (`src/utils/`) rather than hardcoding Supabase URLs. Video files are not proxied, and each `/media/` request counts as a Worker request.
+
+## Pages kept out of search
+
+`src/data/noindexPages.json` lists 230 page URLs that had no impressions in Google Search Console up to 24 December 2026, by language. Pages published since November 2026 and the main catalog, solutions, videos and quote pages were left out on purpose. The listed pages stay online and linked, but carry `noindex, follow`, are left out of `sitemap.xml`, and are not referenced by hreflang. To let a page back into search, delete its language from the list (products are listed by id) and redeploy. The page itself won't show up in Search Console again until then, so the list can't correct itself.

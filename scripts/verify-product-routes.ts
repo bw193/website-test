@@ -4,6 +4,7 @@ import path from 'node:path';
 import {
   PRODUCT_ROUTES, findProductRoute, parseProductDetailPath, productDetailPath,
 } from '../src/utils/productRoutes';
+import { noindexLanguages } from '../src/utils/noindex';
 
 const DIST = path.resolve('dist');
 const ORIGIN = 'https://bolenmirror.com';
@@ -25,7 +26,8 @@ for (const id of Object.keys(PRODUCT_ROUTES)) {
   for (const lang of LANGUAGES) {
     const pathname = `/${lang}${productDetailPath({ id, title: '' }, lang)}/`;
     assert.ok(htmlByRoute.has(pathname), `Missing built HTML: ${pathname}`);
-    assert.ok(sitemapLocations.has(`${ORIGIN}${pathname}`), `Missing sitemap URL: ${pathname}`);
+    const hidden = noindexLanguages(lang, pathname.slice(lang.length + 1)).includes(lang);
+    assert.equal(sitemapLocations.has(`${ORIGIN}${pathname}`), !hidden, `${hidden ? 'Noindexed page in sitemap' : 'Missing sitemap URL'}: ${pathname}`);
     detailCount += 1;
   }
 }
@@ -97,7 +99,9 @@ if (baseUrl) {
         const response = await fetch(new URL(canonicalPath, baseUrl), { redirect: 'manual' });
         assert.equal(response.status, 200, `${canonicalPath}: expected direct HTTP 200`);
         const html = await response.text();
-        assert.ok(html.includes(`href="${ORIGIN}${canonicalPath}"`), `${canonicalPath}: wrong HTML served`);
+        // Noindexed pages have no canonical link, so look for the product itself.
+        const hidden = noindexLanguages(lang, canonicalPath.slice(lang.length + 1)).includes(lang);
+        assert.ok(html.includes(hidden ? id : `href="${ORIGIN}${canonicalPath}"`), `${canonicalPath}: wrong HTML served`);
         const oldPath = `/${lang}/products/${PRODUCT_ROUTES[id].slugs.en}/?utm_source=verification`;
         const oldResponse = await fetch(new URL(oldPath, baseUrl), { redirect: 'manual' });
         assert.equal(oldResponse.status, 301, `${oldPath}: expected HTTP 301`);

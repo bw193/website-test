@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { useCurrentLang } from '../hooks/useLocalizedPath';
 import { toMediaUrl } from '../utils/media';
+import { noindexLanguages } from '../utils/noindex';
 
 interface SEOProps {
   title?: string;
@@ -56,26 +57,35 @@ export default function SEO({
   // recurse into nested arrays/expressions, so every alternate link and JSON-LD
   // script must appear as a direct, flat sibling of <Helmet>.
   const schemaArray = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
-  const hasAlternate = (lang: string) => alternateLanguages.includes(lang);
+  // Pages without search demand stay reachable but out of the index, and their
+  // other language versions stop pointing hreflang at them.
+  const hiddenLanguages = noindexLanguages(currentLang, path);
+  const robots = noindex
+    ? 'noindex, nofollow'
+    : hiddenLanguages.includes(currentLang)
+      ? 'noindex, follow'
+      : null;
+  const hasAlternate = (lang: string) =>
+    alternateLanguages.includes(lang) && !hiddenLanguages.includes(lang);
 
   return (
     <Helmet>
       <html lang={htmlLang} />
       <title>{title}</title>
       <meta name="description" content={description} />
-      {noindex && <meta name="robots" content="noindex, nofollow" />}
-      {!noindex && <link rel="canonical" href={canonicalUrl} />}
+      {robots && <meta name="robots" content={robots} />}
+      {!robots && <link rel="canonical" href={canonicalUrl} />}
 
-      {!noindex && hasAlternate('en') && <link rel="alternate" hrefLang="en" href={alternateUrl('en')} />}
-      {!noindex && hasAlternate('zh') && <link rel="alternate" hrefLang="zh" href={alternateUrl('zh')} />}
-      {!noindex && hasAlternate('es') && <link rel="alternate" hrefLang="es" href={alternateUrl('es')} />}
-      {!noindex && hasAlternate('fr') && <link rel="alternate" hrefLang="fr" href={alternateUrl('fr')} />}
-      {!noindex && hasAlternate('de') && <link rel="alternate" hrefLang="de" href={alternateUrl('de')} />}
-      {!noindex && hasAlternate('it') && <link rel="alternate" hrefLang="it" href={alternateUrl('it')} />}
-      {!noindex && hasAlternate('en') && <link rel="alternate" hrefLang="x-default" href={alternateUrl('en')} />}
+      {!robots && hasAlternate('en') && <link rel="alternate" hrefLang="en" href={alternateUrl('en')} />}
+      {!robots && hasAlternate('zh') && <link rel="alternate" hrefLang="zh" href={alternateUrl('zh')} />}
+      {!robots && hasAlternate('es') && <link rel="alternate" hrefLang="es" href={alternateUrl('es')} />}
+      {!robots && hasAlternate('fr') && <link rel="alternate" hrefLang="fr" href={alternateUrl('fr')} />}
+      {!robots && hasAlternate('de') && <link rel="alternate" hrefLang="de" href={alternateUrl('de')} />}
+      {!robots && hasAlternate('it') && <link rel="alternate" hrefLang="it" href={alternateUrl('it')} />}
+      {!robots && hasAlternate('en') && <link rel="alternate" hrefLang="x-default" href={alternateUrl('en')} />}
 
       <meta property="og:type" content={ogType} />
-      {!noindex && <meta property="og:url" content={canonicalUrl} />}
+      {!robots && <meta property="og:url" content={canonicalUrl} />}
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={ogImageUrl} />
@@ -85,7 +95,7 @@ export default function SEO({
       {ogVideo && <meta property="og:video:type" content={ogVideo.type} />}
 
       <meta name="twitter:card" content="summary_large_image" />
-      {!noindex && <meta name="twitter:url" content={canonicalUrl} />}
+      {!robots && <meta name="twitter:url" content={canonicalUrl} />}
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={ogImageUrl} />

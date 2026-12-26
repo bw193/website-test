@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { chromium, type Page } from 'playwright';
 import { PRODUCT_ROUTES, productDetailPath } from '../src/utils/productRoutes';
+import { noindexLanguages } from '../src/utils/noindex';
 
 const BASE = process.argv[2] || 'http://127.0.0.1:4179';
 const id = 'edcee852-cbc8-4d0d-a0e8-eb54f443e94d';
@@ -21,17 +22,22 @@ const errors: string[] = [];
 page.on('pageerror', (error) => errors.push(error.message));
 
 async function assertProduct(page: Page, lang: string, expectedId = id) {
-  const pathname = `/${lang}${productDetailPath({ id: expectedId, title: '' }, lang)}/`;
+  const productPath = productDetailPath({ id: expectedId, title: '' }, lang);
+  const pathname = `/${lang}${productPath}/`;
+  // Noindexed pages carry a robots meta instead of a canonical and hreflang.
+  const hiddenLanguages = noindexLanguages(lang, productPath);
+  const canonical = hiddenLanguages.includes(lang) ? undefined : `https://bolenmirror.com${pathname}`;
   await page.waitForURL((url) => url.pathname === pathname);
   await page.locator('#product-rfq').waitFor();
-  await page.waitForFunction(({ pathname, expectedId }) => {
-    if (document.querySelector('link[rel="canonical"]')?.getAttribute('href') !== `https://bolenmirror.com${pathname}`) return false;
+  await page.waitForFunction(({ canonical, expectedId }) => {
+    if (document.querySelector('link[rel="canonical"]')?.getAttribute('href') !== canonical) return false;
     return [...document.querySelectorAll('script[type="application/ld+json"]')].some((script) => {
       const schema = JSON.parse(script.textContent || '{}');
       return schema['@type'] === 'Product' && schema.sku === expectedId;
     });
-  }, { pathname, expectedId });
+  }, { canonical, expectedId });
   assert.equal(await page.locator('h1').count(), 1);
+  assert.equal(await page.locator('meta[name="robots"][content="noindex, follow"]').count(), canonical ? 0 : 1);
   const alternates = await page.locator('link[rel="alternate"][hreflang]').evaluateAll((elements) =>
     elements.map((element) => ({ lang: element.getAttribute('hreflang'), href: element.getAttribute('href') })),
   );
@@ -39,7 +45,8 @@ async function assertProduct(page: Page, lang: string, expectedId = id) {
     const alternateLang = alternate.lang === 'x-default' ? 'en' : alternate.lang!;
     assert.equal(alternate.href, `https://bolenmirror.com/${alternateLang}${productDetailPath({ id: expectedId, title: '' }, alternateLang)}/`);
   }
-  assert.equal(alternates.length, 7);
+  const indexable = [...langs, 'en'].filter((l) => !hiddenLanguages.includes(l)); // 'en' twice: x-default
+  assert.equal(alternates.length, canonical ? indexable.length : 0);
 }
 
 async function waitForVisuals(page: Page) {

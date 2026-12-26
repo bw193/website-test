@@ -18,6 +18,7 @@ import type { VideoSourceType } from './src/types/video';
 import { deriveVideoThumbnailUrl, getVideoPlayback, normalizeVideoSourceType } from './src/utils/video';
 import { toMediaUrl } from './src/utils/media';
 import { productDetailPath, productAlternatePaths, productRedirectLocation } from './src/utils/productRoutes';
+import { noindexLanguages } from './src/utils/noindex';
 import { handleMediaRequest } from './worker/media';
 
 dotenv.config();
@@ -355,7 +356,10 @@ ${xDefault}
       ...videoPostPages,
     ];
     const urls = allPages.flatMap((page) => {
-      const availableLanguages = page.availableLanguages || LANGUAGES;
+      const hiddenLanguages = noindexLanguages('en', page.loc);
+      const availableLanguages = (page.availableLanguages || LANGUAGES).filter(
+        (lang) => !hiddenLanguages.includes(lang)
+      );
       return availableLanguages.map((lang) =>
         buildUrlEntry(
           page.loc,

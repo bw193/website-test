@@ -116,6 +116,7 @@ import {
   TERMS_PATH,
 } from '../src/data/termsCopy';
 import { productDetailPath, productAlternatePaths } from '../src/utils/productRoutes';
+import { noindexLanguages } from '../src/utils/noindex';
 import type { BlogPost, BlogListItem, LocalizedBlogPost } from '../src/types/blog';
 import type { LocalizedVideoPost, VideoListItem, VideoPost } from '../src/types/video';
 
@@ -726,7 +727,7 @@ function prerenderDataScript(payload: unknown): string {
 }
 
 function ogTwitterBlock(
-  canonical: string,
+  canonical: string | null,
   title: string,
   description: string,
   ogImage: string,
@@ -735,7 +736,7 @@ function ogTwitterBlock(
 ): string {
   const t = escapeAttr(title);
   const d = escapeAttr(description);
-  const u = escapeAttr(canonical);
+  const u = canonical && escapeAttr(canonical);
   // Same value src/components/SEO.tsx writes: the site's own /media/ copy.
   const img = escapeAttr(toMediaUrl(ogImage));
   // Tag order mirrors src/components/SEO.tsx so Helmet adopts these nodes.
@@ -748,14 +749,14 @@ function ogTwitterBlock(
     : [];
   return [
     `<meta ${RH} property="og:type" content="${ogType}" />`,
-    `<meta ${RH} property="og:url" content="${u}" />`,
+    ...(u ? [`<meta ${RH} property="og:url" content="${u}" />`] : []),
     `<meta ${RH} property="og:title" content="${t}" />`,
     `<meta ${RH} property="og:description" content="${d}" />`,
     `<meta ${RH} property="og:image" content="${img}" />`,
     `<meta ${RH} property="og:site_name" content="BOLEN Mirror" />`,
     ...videoTags,
     `<meta ${RH} name="twitter:card" content="summary_large_image" />`,
-    `<meta ${RH} name="twitter:url" content="${u}" />`,
+    ...(u ? [`<meta ${RH} name="twitter:url" content="${u}" />`] : []),
     `<meta ${RH} name="twitter:title" content="${t}" />`,
     `<meta ${RH} name="twitter:description" content="${d}" />`,
     `<meta ${RH} name="twitter:image" content="${img}" />`,
@@ -785,9 +786,9 @@ function buildHead(opts: {
   alternatePaths?: Record<string, string>;
 }): string {
   const {
+    lang,
     title,
     description,
-    canonical,
     ogImage,
     ogType = 'website',
     ogVideo,
@@ -796,13 +797,22 @@ function buildHead(opts: {
     alternateLanguages = LANGUAGES,
     alternatePaths,
   } = opts;
+  // Same rules as src/components/SEO.tsx: no canonical or hreflang on a page
+  // kept out of the index, and no hreflang pointing at one.
+  const hiddenLanguages = noindexLanguages(lang, routePath);
+  const canonical = hiddenLanguages.includes(lang) ? null : opts.canonical;
+  const alternates = alternateLanguages.filter((l) => !hiddenLanguages.includes(l));
   return [
     // <title> is updated by Helmet via document.title (not appended), so it
     // doesn't need a data-rh marker.
     `<title>${escapeHtml(title)}</title>`,
     `<meta ${RH} name="description" content="${escapeAttr(description)}" />`,
-    `<link ${RH} rel="canonical" href="${escapeAttr(canonical)}" />`,
-    hreflangBlock(routePath, alternateLanguages, alternatePaths),
+    ...(canonical
+      ? [
+          `<link ${RH} rel="canonical" href="${escapeAttr(canonical)}" />`,
+          hreflangBlock(routePath, alternates, alternatePaths),
+        ]
+      : [`<meta ${RH} name="robots" content="noindex, follow" />`]),
     ogTwitterBlock(canonical, title, description, ogImage, ogType, ogVideo),
     schemaBlock(schema),
   ]
