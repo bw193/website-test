@@ -106,13 +106,13 @@ export const itLongTailSeoLandingTranslations = {
       { value: 'Supporto OEM', label: 'Icone, manuale, etichette e imballaggio' },
     ],
     sections: [
-      { heading: 'Come specificare il sistema antiappannamento', paragraphs: ['Una pellicola riscaldante dietro il vetro scalda una zona e riduce la condensa. La zona chiara corrisponde in genere alla copertura, non a tutta la superficie. Vanno confermati area utile, riscaldamento atteso, formato e controllo comune o separato.', 'BOLEN verifica la posizione rispetto a zone luminose, telaio, sensori, display e fissaggi per creare un’area utile senza interferenze.'], bullets: ['Dimensione e posizione del riscaldatore per modello', 'Touch o comando indipendente selezionato', 'Integrazione con dimmer e CCT', 'Manuale ed etichetta della configurazione approvata'] },
+      { heading: 'Come specificare il sistema antiappannamento', paragraphs: ['Una pellicola riscaldante dietro il vetro scalda lo specchio e riduce la condensa. Il calore si diffonde nel vetro, quindi tutto lo specchio resta limpido, anche ai bordi dove non c’è la pellicola. Vanno confermati formato dello specchio, tempo di riscaldamento atteso e controllo comune o separato.', 'BOLEN verifica la posizione della pellicola rispetto a zone luminose, telaio, sensori, display e fissaggi, in modo che non interferisca con altri elementi.'], bullets: ['Dimensione e posizione del riscaldatore per modello', 'Touch o comando indipendente selezionato', 'Integrazione con dimmer e CCT', 'Manuale ed etichetta della configurazione approvata'] },
       { heading: 'Specchi antiappannamento per hotel e gamme wholesale', paragraphs: ['Hotel e appartamenti possono preferire comandi semplici e sostituibilità; marchi retail possono combinare antiappannamento e funzioni smart. Verifichiamo luce, telaio, comando, montaggio e imballaggio per canale.'] },
       { heading: 'Test e conformità per configurazione', paragraphs: ['Il set approvato guida test di luce, comando e disappannamento. Tensione, protezione e certificazioni variano per mercato e modello e vanno indicate prima del preventivo.'] },
     ],
     faq: [
-      { question: 'Come funziona uno specchio antiappannamento?', answer: 'Una pellicola dietro lo specchio riscalda una zona del vetro e riduce la condensa. Area e riscaldamento dipendono da copertura, formato e ambiente.' },
-      { question: 'Disappanna tutta la superficie?', answer: 'Non sempre. La maggior parte definisce un’area utile. BOLEN conferma dimensione e posizione per chiarire la copertura attesa.' },
+      { question: 'Come funziona uno specchio antiappannamento?', answer: 'Una pellicola dietro lo specchio riscalda il vetro, e il calore si diffonde su tutto lo specchio. Così si riduce la condensa. Il tempo di riscaldamento dipende da pellicola, formato e ambiente.' },
+      { question: 'Disappanna tutta la superficie?', answer: 'Sì. Il calore della pellicola si diffonde in tutto il vetro, quindi anche i bordi senza pellicola restano limpidi. BOLEN adatta la misura della pellicola allo specchio e la conferma per modello.' },
       { question: 'Luce e antiappannamento possono essere separati?', answer: 'Sono possibili comandi separati o comuni secondo modello e interruttore, confermati nella specifica e nel campione.' },
     ],
   },

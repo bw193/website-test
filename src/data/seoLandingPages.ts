@@ -674,11 +674,11 @@ export const SEO_LANDING_PAGES: SeoLandingPage[] = [
     slug: 'anti-fog-led-mirror-manufacturer',
     title: 'Anti-Fog LED Bathroom Mirror Manufacturer | Heated Demister OEM | BOLEN',
     description:
-      'Anti-fog LED mirror manufacturer specifying UL/CE PET heating pads (150–250 W/m², 3–5 min clear zone), 5mm EN 1036 glass, CRI ≥ 90 lighting, IP44/IP54 protection & 3-year electrical warranty.',
+      'Anti-fog LED mirror manufacturer specifying UL/CE PET heating pads (150–250 W/m², clear in 3–5 min), 5mm EN 1036 glass, CRI ≥ 90 lighting, IP44/IP54 protection & 3-year electrical warranty.',
     eyebrow: 'Engineered PET demister & IP44/IP54 LED mirrors',
     h1: 'Anti-Fog LED Mirror Manufacturer with Demister Coverage by Model',
     intro:
-      'BOLEN engineers anti-fog LED bathroom mirrors using double-insulated UL/CE recognized PET carbon/foil heating pads (150–250 W/m²) bonded to 5mm EN 1036 copper-free silver glass. Raising central mirror surface temperature by +12°C to +18°C within 3–5 minutes without thermal shock, each model pairs verified demister coverage with CRI ≥ 90 2700K–6500K lighting and IP44/IP54 protection.',
+      'BOLEN engineers anti-fog LED bathroom mirrors using double-insulated UL/CE recognized PET carbon/foil heating pads (150–250 W/m²) bonded to 5mm EN 1036 copper-free silver glass. The pads raise the glass temperature by +12°C to +18°C within 3–5 minutes without thermal shock, and the heat spreads through the glass, so the whole mirror stays clear. Each model pairs the demister with CRI ≥ 90 2700K–6500K lighting and IP44/IP54 protection.',
     proofPoints: [
       { value: '150–250 W/m²', label: 'PET demister pad (+12°C to +18°C in 3–5 min, auto-off option)' },
       { value: '5mm EN 1036', label: 'Copper-free glass (>720h corrosion test) & CRI ≥ 90 LEDs' },
@@ -687,13 +687,13 @@ export const SEO_LANDING_PAGES: SeoLandingPage[] = [
     ],
     sections: [
       {
-        heading: 'Thermal watt-density, clear-zone sizing, and energy control',
+        heading: 'Thermal watt-density, pad sizing, and energy control',
         paragraphs: [
-          'Generic "anti-fog" claims fail when an undersized heating film leaves half the vanity steamed up or overheats silvering adhesive. BOLEN sizes each self-adhesive PET heating pad (150–250 W/m², typical pad footprints 200×300 mm to 400×600 mm+ matched to mirror width) to maintain a safe +12°C to +18°C delta above ambient bathroom air—clearing condensation in 3–5 minutes.',
+          'Generic "anti-fog" claims fail when an undersized heating film leaves half the vanity steamed up or overheats silvering adhesive. BOLEN sizes each self-adhesive PET heating pad (150–250 W/m², typical pad footprints 200×300 mm to 400×600 mm+ matched to mirror width) to maintain a safe +12°C to +18°C delta above ambient bathroom air—clearing condensation in 3–5 minutes. The glass carries the heat to the edges, so they stay clear too, even where there is no pad behind them.',
           'Pads are positioned clear of sandblasted front-lit frosted channels, driver housings, and mounting brackets, with independent capacitive touch switching (plus 60-minute auto-shutoff energy-saving relay for hospitality/EU eco-design) or synchronized light+demister switching.',
         ],
         bullets: [
-          'Model-mapped PET heating pad dimensions (30%–55% central viewing zone coverage) confirmed on shop drawings',
+          'Model-mapped PET heating pad dimensions confirmed on shop drawings, with the heat spreading over the whole glass',
           'Independent anti-fog touch button with 60-minute auto-off timer or master wall-switch linkage',
           '5mm EN 1036 copper-free glass + high-bond thermal acrylic adhesive tested against delamination',
           'CRI ≥ 90 2700K–6500K LED illumination with IP44/IP54 moisture-sealed electrical architecture',
@@ -716,7 +716,7 @@ export const SEO_LANDING_PAGES: SeoLandingPage[] = [
       {
         question: 'How fast does the anti-fog pad heat up and how much of the mirror stays clear?',
         answer:
-          'Our 150–250 W/m² PET heating pads warm the central viewing zone (+12°C to +18°C) within 3–5 minutes; exact pad dimensions (typically 200×300 mm to 400×600 mm+) are confirmed on each model’s production drawing.',
+          'Our 150–250 W/m² PET heating pads warm the glass by +12°C to +18°C within 3–5 minutes. The heat spreads through the glass, so the whole mirror stays clear, including the edges. Exact pad dimensions (typically 200×300 mm to 400×600 mm+) are confirmed on each model’s production drawing.',
       },
       {
         question: 'Can the anti-fog pad have its own switch and automatic shutoff timer?',

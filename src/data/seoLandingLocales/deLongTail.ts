@@ -106,13 +106,13 @@ export const deLongTailSeoLandingTranslations = {
       { value: 'OEM-Unterstützung', label: 'Symbole, Anleitung, Etiketten und Verpackung' },
     ],
     sections: [
-      { heading: 'Das Antibeschlagsystem richtig spezifizieren', paragraphs: ['Eine Heizfolie hinter dem Glas erwärmt eine definierte Zone und reduziert Kondensat. Die klare Fläche entspricht meist der Folienabdeckung, nicht dem gesamten Spiegel. Nutzbereich, erwartete Aufwärmung, Format und gemeinsame oder getrennte Steuerung sollten festgelegt werden.', 'BOLEN prüft die Position zu Lichtflächen, Rahmen, Sensoren, Display und Befestigungen, damit eine nutzbare Zone ohne Konflikte entsteht.'], bullets: ['Folienmaß und Position je Modell', 'Touch oder ausgewählte getrennte Steuerung', 'Integration mit Dimmung und Farbtemperatur', 'Anleitung und Etikett für die Freigabe'] },
+      { heading: 'Das Antibeschlagsystem richtig spezifizieren', paragraphs: ['Eine Heizfolie hinter dem Glas erwärmt den Spiegel und reduziert Kondensat. Die Wärme verteilt sich im Glas, deshalb bleibt der ganze Spiegel klar, auch am Rand, wo keine Folie liegt. Spiegelformat, erwartete Aufwärmzeit und gemeinsame oder getrennte Steuerung sollten festgelegt werden.', 'BOLEN prüft die Position der Folie zu Lichtflächen, Rahmen, Sensoren, Display und Befestigungen, damit sie keine anderen Bauteile stört.'], bullets: ['Folienmaß und Position je Modell', 'Touch oder ausgewählte getrennte Steuerung', 'Integration mit Dimmung und Farbtemperatur', 'Anleitung und Etikett für die Freigabe'] },
       { heading: 'Antibeschlag-Spiegel für Hotels und Sortimente', paragraphs: ['Hotels und Wohnungen bevorzugen oft einfache Steuerung und Ersatzkompatibilität; Handelsmarken kombinieren Antibeschlag mit Smart-Funktionen. Wir prüfen Licht, Rahmen, Bedienung, Montage und Verpackung je Kanal.'] },
       { heading: 'Tests und Konformität je Konfiguration', paragraphs: ['Der freigegebene Bauteilsatz steuert Licht-, Schalter- und Spiegelheizungstests. Spannung, Schutzart und Zertifizierung variieren je Markt und Modell und werden vor dem Angebot festgelegt.'] },
     ],
     faq: [
-      { question: 'Wie funktioniert ein Antibeschlagspiegel?', answer: 'Eine Folie hinter dem Spiegel erwärmt eine Glaszone und reduziert Kondensation. Fläche und Aufwärmung hängen von Abdeckung, Größe und Raum ab.' },
-      { question: 'Wird die gesamte Fläche frei?', answer: 'Nicht immer. Meist wird eine Nutzfläche definiert. BOLEN bestätigt Foliengröße und Position, damit die erwartete Abdeckung klar ist.' },
+      { question: 'Wie funktioniert ein Antibeschlagspiegel?', answer: 'Eine Folie hinter dem Spiegel erwärmt das Glas, und die Wärme verteilt sich über den ganzen Spiegel. So bildet sich weniger Kondenswasser. Die Aufwärmzeit hängt von Folie, Spiegelgröße und Raum ab.' },
+      { question: 'Wird die gesamte Fläche frei?', answer: 'Ja. Die Wärme der Folie verteilt sich im ganzen Glas, deshalb bleiben auch die Ränder ohne Folie klar. BOLEN passt die Foliengröße an den Spiegel an und bestätigt sie je Modell.' },
       { question: 'Können Licht und Antibeschlag getrennt gesteuert werden?', answer: 'Je nach Modell und Schalter sind getrennte oder gemeinsame Steuerungen möglich und werden bei Spezifikation und Muster bestätigt.' },
     ],
   },

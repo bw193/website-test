@@ -106,13 +106,13 @@ export const esLongTailSeoLandingTranslations = {
       { value: 'Apoyo OEM', label: 'Iconos, manual, etiquetas y embalaje' },
     ],
     sections: [
-      { heading: 'Cómo se especifica el sistema antivaho', paragraphs: ['Una lámina calefactora tras el vidrio calienta una zona y reduce condensación. La zona clara suele corresponder a la cobertura, no a toda la superficie. Deben confirmarse área útil, tiempo esperado, tamaño y si el antivaho comparte mando con la luz.', 'BOLEN revisa su posición respecto a zonas iluminadas, marco, sensores, pantalla y herrajes para obtener un área útil sin interferir con otros elementos.'], bullets: ['Dimensión y posición del calentador por modelo', 'Touch u opciones independientes seleccionadas', 'Integración con regulación y CCT', 'Manual y etiqueta de la configuración aprobada'] },
+      { heading: 'Cómo se especifica el sistema antivaho', paragraphs: ['Una lámina calefactora tras el vidrio calienta el espejo y reduce la condensación. El calor se reparte por el vidrio, así que todo el espejo queda claro, también en los bordes sin lámina. Deben confirmarse el tamaño del espejo, el tiempo esperado y si el antivaho comparte mando con la luz.', 'BOLEN revisa la posición de la lámina respecto a zonas iluminadas, marco, sensores, pantalla y herrajes para que no interfiera con otros elementos.'], bullets: ['Dimensión y posición del calentador por modelo', 'Touch u opciones independientes seleccionadas', 'Integración con regulación y CCT', 'Manual y etiqueta de la configuración aprobada'] },
       { heading: 'Espejos antivaho para hoteles y gamas mayoristas', paragraphs: ['Hoteles y apartamentos pueden priorizar controles simples y reposición; marcas retail pueden combinar antivaho con funciones inteligentes. Revisamos iluminación, marco, mando, montaje y embalaje según canal, manteniendo clara la especificación térmica.'] },
       { heading: 'Pruebas y cumplimiento por configuración', paragraphs: ['El conjunto aprobado guía las pruebas de luz, mando y desempañador. Voltaje, protección y certificaciones varían por mercado y modelo y deben indicarse antes de cotizar.'] },
     ],
     faq: [
-      { question: '¿Cómo funciona un espejo antivaho?', answer: 'Una lámina tras el espejo calienta una zona de vidrio y reduce la condensación. Área y calentamiento dependen de cobertura, tamaño y ambiente.' },
-      { question: '¿Desempaña toda la superficie?', answer: 'No siempre. La mayoría define una zona útil. BOLEN confirma tamaño y posición para que el comprador conozca la cobertura esperada.' },
+      { question: '¿Cómo funciona un espejo antivaho?', answer: 'Una lámina tras el espejo calienta el vidrio, y el calor se reparte por todo el espejo. Así se reduce la condensación. El tiempo de calentamiento depende de la lámina, el tamaño del espejo y el ambiente.' },
+      { question: '¿Desempaña toda la superficie?', answer: 'Sí. El calor de la lámina se reparte por todo el vidrio, así que los bordes sin lámina también quedan claros. BOLEN adapta el tamaño de la lámina al espejo y lo confirma por modelo.' },
       { question: '¿Antivaho y luz pueden controlarse por separado?', answer: 'Puede haber control independiente o conjunto según modelo e interruptor. El comportamiento se confirma al especificar y muestrear.' },
     ],
   },

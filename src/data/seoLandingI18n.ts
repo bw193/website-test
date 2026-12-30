@@ -294,7 +294,7 @@ const SOLUTION_CARDS: Record<SupportedLanguage, Record<string, SolutionCardCopy>
     },
     'anti-fog-led-mirror-manufacturer': {
       title: 'Anti-fog LED mirror manufacturer',
-      blurb: '150–250 W/m² PET demister pads (3–5 min clear zone), IP44/IP54 sealing and 60-min auto-off options.',
+      blurb: '150–250 W/m² PET demister pads (clear in 3–5 min), IP44/IP54 sealing and 60-min auto-off options.',
       footerAnchor: 'Heated Anti-Fog LED Mirrors',
       homeAnchor: 'Heated Demister & Anti-Fog Bathroom Mirrors',
       relatedAnchor: 'PET Demister Pad & Anti-Fog Mirror Specifications',
@@ -383,7 +383,7 @@ const SOLUTION_CARDS: Record<SupportedLanguage, Record<string, SolutionCardCopy>
       blurb: '150–250 W/m² PET 电热除雾膜（3–5 分钟快速清晰），支持 60 分钟自动断电与 IP44 防护。',
       footerAnchor: '电热除雾浴室镜技术方案',
       homeAnchor: '按型号匹配加热区的电热防雾 LED 镜',
-      relatedAnchor: 'PET 电热防雾膜功率与清晰区配置说明',
+      relatedAnchor: 'PET 电热防雾膜功率与尺寸配置说明',
     },
     'smart-bluetooth-mirror-manufacturer': {
       title: '智能蓝牙镜制造商',
@@ -555,7 +555,7 @@ const SOLUTION_CARDS: Record<SupportedLanguage, Record<string, SolutionCardCopy>
       blurb: 'Film chauffant PET 150–250 W/m² (clair en 3–5 min), IP44/IP54 et arrêt auto 60 min.',
       footerAnchor: 'Miroirs LED à désembuage thermique',
       homeAnchor: 'Miroirs sanitaires avec film antibuée dimensionné',
-      relatedAnchor: 'Puissance thermique et zone claire antibuée par modèle',
+      relatedAnchor: 'Puissance thermique et taille du film antibuée par modèle',
     },
     'smart-bluetooth-mirror-manufacturer': {
       title: 'Fabricant de miroirs Bluetooth',
@@ -1064,14 +1064,14 @@ const LOCALIZED_TECH_SPECS: Record<
     'anti-fog-led-mirror-manufacturer': {
       proofPoints: [
         { value: '150–250 W/m²', label: '双层绝缘 PET 碳晶/金属箔电热防雾膜' },
-        { value: '3–5 分钟升温除雾', label: '中央可视区安全温升 +12°C 至 +18°C' },
+        { value: '3–5 分钟升温除雾', label: '玻璃安全温升 +12°C 至 +18°C' },
         { value: '60 分钟定时断电', label: '独立除雾触控开关，满足酒店及欧盟节能需求' },
-        { value: '30%–55% 清晰区', label: '200×300 至 400×600mm+ 发热区图纸实标' },
+        { value: '整面镜子清晰', label: '热量扩散到镜边；加热膜 200×300 至 400×600mm+ 图纸实标' },
       ],
       section: {
         heading: 'PET 电热防雾功率密度、防脱胶工艺与定时节能控制',
         paragraphs: [
-          '劣质除雾膜常因功率不足无法化雾，或局部过热导致银层脱胶发黄。BOLEN 选用通过 UL/TUV/CE 认证的双层绝缘 PET 电热防雾膜（150–250 W/m²），配合耐高温丙烯酸热敏背胶贴合于无铜银镜背面，3–5 分钟内将中央可视区温和提升 +12°C 至 +18°C，无热冲击风险。',
+          '劣质除雾膜常因功率不足无法化雾，或局部过热导致银层脱胶发黄。BOLEN 选用通过 UL/TUV/CE 认证的双层绝缘 PET 电热防雾膜（150–250 W/m²），配合耐高温丙烯酸热敏背胶贴合于无铜银镜背面，3–5 分钟内使玻璃温和升温 +12°C 至 +18°C，无热冲击风险。热量会扩散到镜边，整面镜子都保持清晰。',
         ],
         bullets: [
           '发热片尺寸从 200×300mm 至 400×600mm+ 随镜面比例精准放大，并在工程图上明示避让灯窗与挂件',
@@ -1306,14 +1306,14 @@ const LOCALIZED_TECH_SPECS: Record<
     'anti-fog-led-mirror-manufacturer': {
       proofPoints: [
         { value: '150–250 W/m²', label: 'Lámina PET doble aislamiento reconocida UL/TUV/CE' },
-        { value: '+12 °C a +18 °C', label: 'Desempañado de zona central en 3–5 min sin choque térmico' },
+        { value: '+12 °C a +18 °C', label: 'Desempañado en 3–5 min sin choque térmico' },
         { value: 'Apagado auto 60 min', label: 'Botón táctil independiente con relé de ahorro energético' },
-        { value: '30 %–55 % área', label: 'Láminas de 200×300 a 400×600 mm+ acotadas en plano' },
+        { value: 'Todo el espejo claro', label: 'El calor llega a los bordes; láminas de 200×300 a 400×600 mm+' },
       ],
       section: {
         heading: 'Densidad térmica de lámina PET, adherencia segura y control temporizado',
         paragraphs: [
-          'Un sistema antivaho fiable requiere dimensionar la potencia superficial para despejar el vapor sin degradar el plateado. Aplicamos láminas calefactoras PET de doble aislamiento (150–250 W/m²) con adhesivo acrílico térmico de alta retención que elevan la zona central entre +12 °C y +18 °C en 3–5 minutos.',
+          'Un sistema antivaho fiable requiere dimensionar la potencia superficial para despejar el vapor sin degradar el plateado. Aplicamos láminas calefactoras PET de doble aislamiento (150–250 W/m²) con adhesivo acrílico térmico de alta retención que elevan la temperatura del vidrio entre +12 °C y +18 °C en 3–5 minutos. El calor llega hasta los bordes, y todo el espejo queda claro.',
         ],
         bullets: [
           'Dimensiones de lámina mapeadas por modelo (de 200×300 mm a más de 400×600 mm) evitando zonas arenadas y herrajes',
@@ -1550,12 +1550,12 @@ const LOCALIZED_TECH_SPECS: Record<
         { value: '150–250 W/m²', label: 'Film chauffant PET double isolation reconnu UL/TUV/CE' },
         { value: 'Clair en 3–5 min', label: 'Élévation thermique maîtrisée (+12 °C à +18 °C)' },
         { value: 'Arrêt auto 60 min', label: 'Touche anti-buée dédiée conforme écoconception UE' },
-        { value: 'Zone 30 %–55 %', label: 'Formats 200×300 à 400×600 mm+ cotés sur plan' },
+        { value: 'Tout le miroir net', label: 'La chaleur gagne les bords ; films de 200×300 à 400×600 mm+' },
       ],
       section: {
         heading: 'Densité thermique anti-buée PET, adhésion durable et minuterie économe',
         paragraphs: [
-          'Un film sous-dimensionné laisse la buée persister tandis qu’une surchauffe altère l’argenture. Nous dimensionnons chaque nappe chauffante PET double isolation (150–250 W/m²), collée par adhésif acrylique haute tenue thermique, afin de réchauffer la zone centrale de +12 °C à +18 °C en 3 à 5 minutes sans choc thermique.',
+          'Un film sous-dimensionné laisse la buée persister tandis qu’une surchauffe altère l’argenture. Nous dimensionnons chaque nappe chauffante PET double isolation (150–250 W/m²), collée par adhésif acrylique haute tenue thermique, afin de réchauffer le verre de +12 °C à +18 °C en 3 à 5 minutes sans choc thermique. La chaleur gagne les bords, et tout le miroir reste net.',
         ],
         bullets: [
           'Implantation précise sur plan (200×300 mm à plus de 400×600 mm) à distance des zones sablées, drivers et pattes de pose',
@@ -1792,12 +1792,12 @@ const LOCALIZED_TECH_SPECS: Record<
         { value: '150–250 W/m²', label: 'Doppelt isolierte UL/TÜV/CE-PET-Spiegelheizmatte' },
         { value: 'Klar in 3–5 Min.', label: 'Sanfte Erwärmung (+12 °C bis +18 °C) ohne Hitzeschock' },
         { value: '60-Min.-Abschaltung', label: 'Separater Heizungstaster nach EU-Ökodesign-Anforderung' },
-        { value: '30–55 % Sichtfeld', label: 'Heizmatten 200×300 bis 400×600 mm+ bemaßt im Plan' },
+        { value: 'Ganzer Spiegel klar', label: 'Wärme bis zum Rand; Heizmatten 200×300 bis 400×600 mm+' },
       ],
       section: {
         heading: 'Thermische Flächenleistung, Delaminationsschutz und Zeitschalt-Steuerung',
         paragraphs: [
-          'Eine zu kleine Heizfolie lässt den Spiegel beschlagen, während Überhitzung die Versilberung angreift. Unsere doppelt isolierten PET-Spiegelheizmatten (150–250 W/m²) werden mit temperaturfestem Acrylatkleber blasenfrei aufgebracht und erhöhen die zentrale Spiegelfläche in 3 bis 5 Minuten schonend um +12 °C bis +18 °C.',
+          'Eine zu kleine Heizfolie lässt den Spiegel beschlagen, während Überhitzung die Versilberung angreift. Unsere doppelt isolierten PET-Spiegelheizmatten (150–250 W/m²) werden mit temperaturfestem Acrylatkleber blasenfrei aufgebracht und erwärmen das Glas in 3 bis 5 Minuten schonend um +12 °C bis +18 °C. Die Wärme verteilt sich bis zum Rand, und der ganze Spiegel bleibt klar.',
         ],
         bullets: [
           'Modellbezogene Mattenformate (200×300 mm bis über 400×600 mm) mit dokumentiertem Abstand zu Lichtfeldern und Beschlägen',
@@ -2034,12 +2034,12 @@ const LOCALIZED_TECH_SPECS: Record<
         { value: '150–250 W/m²', label: 'Pellicola PET a doppio isolamento certificata UL/TUV/CE' },
         { value: 'Libero in 3–5 min', label: 'Riscaldamento mirato (+12 °C / +18 °C) senza shock termico' },
         { value: 'Spegnimento 60 min', label: 'Tasto antiappannamento dedicato a risparmio energetico' },
-        { value: 'Area 30 %–55 %', label: 'Tappetini da 200×300 a 400×600 mm+ quotati su disegno' },
+        { value: 'Specchio tutto limpido', label: 'Il calore arriva ai bordi; tappetini da 200×300 a 400×600 mm+' },
       ],
       section: {
         heading: 'Potenza termica PET antiappannamento, adesione stabile e timer automatico',
         paragraphs: [
-          'Una resistenza sottodimensionata lascia lo specchio appannato, mentre un calore eccessivo danneggia l’argentatura. Applichiamo pellicole riscaldanti PET a doppio isolamento (150–250 W/m²) con adesivo acrilico ad alta tenuta termica che portano la zona centrale a +12 °C / +18 °C sopra ambiente in 3–5 minuti senza stress sul vetro.',
+          'Una resistenza sottodimensionata lascia lo specchio appannato, mentre un calore eccessivo danneggia l’argentatura. Applichiamo pellicole riscaldanti PET a doppio isolamento (150–250 W/m²) con adesivo acrilico ad alta tenuta termica che portano il vetro a +12 °C / +18 °C sopra ambiente in 3–5 minuti senza stress termico. Il calore arriva fino ai bordi, e tutto lo specchio resta limpido.',
         ],
         bullets: [
           'Formati pellicola mappati per modello (da 200×300 mm a oltre 400×600 mm) distanziati da fasce sabbiate, driver e ganci',
