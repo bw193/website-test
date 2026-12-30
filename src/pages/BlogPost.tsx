@@ -296,7 +296,7 @@ export default function BlogPost() {
       );
 
   return (
-    <article className="bg-[#FAF9F6] text-stone-800 selection:bg-amber-200/60 selection:text-stone-900">
+    <article className="insight-article bg-[#FAF9F6] text-stone-800 selection:bg-amber-200/60 selection:text-stone-900">
       <SEO
         title={seoTitle}
         description={seoDescription}

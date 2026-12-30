@@ -710,3 +710,33 @@
   /* .animate-spin is deliberately NOT disabled — loading spinners communicate
      ongoing state, and a frozen one reads as a hung page. */
 }
+
+/* Insights articles on small screens. Tables with three to five columns of long
+ * words were wider than the screen and pushed the whole page sideways. */
+@media (width < 52rem) {
+  /* German compounds need hyphens up to tablet size. */
+  .insight-article .prose table:lang(de) { hyphens: auto; hyphenate-limit-chars: 10 4 4; }
+}
+@media (width < 40rem) {
+  /* Smaller text, narrower gaps and hyphens make most tables fit on a phone. The
+   * others scroll in their own box, up to the edge of the screen (-1rem / 1rem). */
+  .insight-article .prose table {
+    display: block;
+    width: auto;
+    margin-right: -1rem;
+    padding-right: 1rem;
+    overflow-x: auto;
+    font-size: .875rem;
+    line-height: 1.6;
+    hyphens: auto;
+    hyphenate-limit-chars: 10 4 4;
+  }
+  .insight-article .prose :is(th, td):not(:first-child) { padding-inline-start: .5em; }
+  .insight-article .prose :is(th, td):not(:last-child) { padding-inline-end: .5em; }
+  /* One German word ("Beleuchtungsanforderungen") can be too long for a line. */
+  .insight-article :is(h1, h2, h3, li):lang(de) {
+    hyphens: auto;
+    hyphenate-limit-chars: 14 5 5;
+    overflow-wrap: break-word;
+  }
+}
