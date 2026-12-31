@@ -22,6 +22,18 @@ const cache: Record<string, LangMap> = {};
 const fullyLoaded: Record<string, boolean> = {};
 const inflight: Record<string, Promise<LangMap> | undefined> = {};
 
+// Set at build time; missing when this module runs outside Vite (tests, scripts).
+const FILE_VERSIONS: Record<string, string> =
+  typeof __PRODUCT_I18N_VERSIONS__ === 'undefined' ? {} : __PRODUCT_I18N_VERSIONS__;
+
+// `force-cache` reuses a stored file without asking the server, so the address
+// has to change together with the content. Otherwise returning visitors would
+// keep the old translations after an update.
+function translationsUrl(lang: string): string {
+  const version = FILE_VERSIONS[lang];
+  return `/i18n/products.${lang}.json${version ? `?v=${version}` : ''}`;
+}
+
 export function isTranslatedLang(lang: string | undefined): boolean {
   return !!lang && TRANSLATED_LANGS.has(lang);
 }
@@ -46,7 +58,7 @@ export async function loadProductTranslations(lang: string): Promise<LangMap> {
   if (inflight[lang]) return inflight[lang]!;
   const promise = (async () => {
     try {
-      const res = await fetch(`/i18n/products.${lang}.json`, { cache: 'force-cache' });
+      const res = await fetch(translationsUrl(lang), { cache: 'force-cache' });
       if (res.ok) {
         const json = (await res.json()) as LangMap;
         cache[lang] = { ...(cache[lang] || {}), ...json };

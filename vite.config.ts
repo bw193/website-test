@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
 import path from 'path';
@@ -32,6 +33,21 @@ function ffmpegCoreWasm(): Plugin {
   };
 }
 
+/**
+ * A short content hash for every product translation file. productI18n.ts puts
+ * it into the address of the file, because browsers reuse these files without
+ * asking the server again: under an unchanged address, returning visitors would
+ * keep the old texts after an update.
+ */
+function productI18nVersions(): Record<string, string> {
+  return Object.fromEntries(
+    ['zh', 'es', 'fr', 'de', 'it'].map((lang) => {
+      const file = path.resolve(__dirname, `public/i18n/products.${lang}.json`);
+      return [lang, createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 10)];
+    }),
+  );
+}
+
 export default defineConfig(({mode}) => {
   const env = loadEnv(mode, '.', '');
   return {
@@ -41,6 +57,7 @@ export default defineConfig(({mode}) => {
       ffmpegCoreWasm(),
     ],
     define: {
+      __PRODUCT_I18N_VERSIONS__: JSON.stringify(productI18nVersions()),
       'process.env.SUPABASE_URL': JSON.stringify(env.VITE_SUPABASE_URL || process.env.VITE_SUPABASE_URL || env.SUPABASE_URL || process.env.SUPABASE_URL || ''),
       'process.env.SUPABASE_ANON_KEY': JSON.stringify(env.VITE_SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || env.SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || ''),
     },
